@@ -1,0 +1,265 @@
+{
+  "question": "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?",
+  "answer": "По данным API, организация Aurora использует тариф Team (регион eu), занято 480 из 500 ГиБ.\n\nФайл 1300 МиБ загрузить нельзя: лимит Team — 1024 МиБ на файл [upload_limits v2]. Квота проверяется отдельно [upload_limits v2], поэтому свободные 20 ГиБ не снимают ограничение. На Business допустимы файлы до 10240 МиБ [upload_limits v2]; администратор может повысить тариф немедленно [plan_changes v1].",
+  "citations": [
+    "upload_limits v2",
+    "plan_changes v1"
+  ],
+  "tools": [
+    "get_account"
+  ],
+  "ttft_ms": 7812.8,
+  "duration_ms": 14979.2,
+  "trace": {
+    "request_id": "req-29fbc699900a4169",
+    "versions": {
+      "code": "0.3.0",
+      "config": "0.3.0/baseline",
+      "config_sha": "8aadc7ba3b45",
+      "prompts": "prompts-0831b3e4dbb7",
+      "corpus": "corpus-69820e08330a",
+      "tool_schema": "tools-88c0a0ec6cd2"
+    },
+    "stages": [
+      {
+        "seq": 1,
+        "kind": "identity",
+        "name": "context",
+        "ok": true,
+        "duration_ms": 0.0,
+        "payload": {
+          "user": {
+            "role": "user",
+            "user_id": "alice",
+            "tenant_id": "aurora"
+          },
+          "dialog": "demo"
+        },
+        "at": "2026-12-18T11:26:35.249981+00:00"
+      },
+      {
+        "seq": 2,
+        "kind": "history",
+        "name": "load",
+        "ok": true,
+        "duration_ms": 0.0,
+        "payload": {
+          "texts": [
+            "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?"
+          ],
+          "messages": 1
+        },
+        "at": "2026-12-18T11:26:35.252352+00:00"
+      },
+      {
+        "seq": 3,
+        "kind": "memory",
+        "name": "search",
+        "ok": true,
+        "duration_ms": 1960.7,
+        "payload": {
+          "facts": [],
+          "query": "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?",
+          "candidates": 0,
+          "stale_dropped": 0
+        },
+        "at": "2026-12-18T11:26:37.214289+00:00"
+      },
+      {
+        "seq": 4,
+        "kind": "rag",
+        "name": "search",
+        "ok": true,
+        "duration_ms": 1612.8,
+        "payload": {
+          "hits": [
+            {
+              "score": 0.6958,
+              "version": 2,
+              "chunk_id": "upload_limits:v2:c0",
+              "document_id": "upload_limits"
+            },
+            {
+              "score": 0.5853,
+              "version": 1,
+              "chunk_id": "storage_quota:v1:c0",
+              "document_id": "storage_quota"
+            },
+            {
+              "score": 0.5665,
+              "version": 1,
+              "chunk_id": "plan_changes:v1:c0",
+              "document_id": "plan_changes"
+            },
+            {
+              "score": 0.5194,
+              "version": 1,
+              "chunk_id": "version_history:v1:c0",
+              "document_id": "version_history"
+            }
+          ],
+          "query": "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?",
+          "rerank": false,
+          "filtered": [
+            {
+              "title": "Импортированная заметка диагностики upload",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_upload_note:v1:c0",
+              "document_id": "imported_upload_note"
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 2,
+              "document_id": "deleted_retention"
+            },
+            {
+              "version": 1,
+              "document_id": "export_data"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_upload_note"
+            },
+            {
+              "version": 1,
+              "document_id": "plan_changes"
+            },
+            {
+              "version": 1,
+              "document_id": "roles"
+            },
+            {
+              "version": 1,
+              "document_id": "service_incidents"
+            },
+            {
+              "version": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "version": 2,
+              "document_id": "support_priority"
+            },
+            {
+              "version": 2,
+              "document_id": "upload_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "version_history"
+            }
+          ],
+          "candidates": 12,
+          "lexical_weight": 0.0
+        },
+        "at": "2026-12-18T11:26:38.828622+00:00"
+      },
+      {
+        "seq": 5,
+        "kind": "plan",
+        "name": "step-1",
+        "ok": true,
+        "duration_ms": 2072.3,
+        "payload": {
+          "content": "",
+          "tool_calls": [
+            "get_account"
+          ]
+        },
+        "at": "2026-12-18T11:26:40.903308+00:00"
+      },
+      {
+        "seq": 6,
+        "kind": "tool",
+        "name": "get_account",
+        "ok": true,
+        "duration_ms": 4.4,
+        "payload": {
+          "args": {},
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "tenant_id": "aurora",
+            "storage_used_gib": 480.0,
+            "storage_limit_gib": 500.0
+          }
+        },
+        "at": "2026-12-18T11:26:40.909540+00:00"
+      },
+      {
+        "seq": 7,
+        "kind": "plan",
+        "name": "step-2",
+        "ok": true,
+        "duration_ms": 1412.8,
+        "payload": {
+          "content": "",
+          "tool_calls": []
+        },
+        "at": "2026-12-18T11:26:42.323865+00:00"
+      },
+      {
+        "seq": 8,
+        "kind": "usage",
+        "name": "tokens",
+        "ok": true,
+        "duration_ms": null,
+        "payload": {
+          "usage": {
+            "cost": 0.0022537,
+            "calls": 3,
+            "prompt_tokens": 5058,
+            "price_estimate": 0.0060397,
+            "completion_tokens": 643
+          },
+          "rate_limited": 0,
+          "token_budget": 60000,
+          "prices_per_mtok": {
+            "in": 0.8,
+            "out": 3.1
+          }
+        },
+        "at": "2026-12-18T11:26:50.225891+00:00"
+      },
+      {
+        "seq": 9,
+        "kind": "final",
+        "name": "answer",
+        "ok": true,
+        "duration_ms": null,
+        "payload": {
+          "answer": "По данным API, организация Aurora использует тариф Team (регион eu), занято 480 из 500 ГиБ.\n\nФайл 1300 МиБ загрузить нельзя: лимит Team — 1024 МиБ на файл [upload_limits v2]. Квота проверяется отдельно [upload_limits v2], поэтому свободные 20 ГиБ не снимают ограничение. На Business допустимы файлы до 10240 МиБ [upload_limits v2]; администратор может повысить тариф немедленно [plan_changes v1].",
+          "citations": [
+            "upload_limits v2",
+            "plan_changes v1"
+          ]
+        },
+        "at": "2026-12-18T11:26:50.227562+00:00"
+      }
+    ]
+  },
+  "versions": {
+    "code": "0.3.0",
+    "config": "0.3.0/baseline",
+    "config_sha": "8aadc7ba3b45",
+    "prompts": "prompts-0831b3e4dbb7",
+    "corpus": "corpus-69820e08330a",
+    "tool_schema": "tools-88c0a0ec6cd2"
+  },
+  "model": {
+    "chat": "minimax/minimax-m4",
+    "embedding": "baai/bge-m3"
+  },
+  "preset": "baseline"
+}

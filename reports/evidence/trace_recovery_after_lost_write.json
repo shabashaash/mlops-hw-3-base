@@ -1,0 +1,159 @@
+{
+  "proposal_id": "prop-d5954eb4930e",
+  "confirm": {
+    "status": 200,
+    "body": {
+      "state": "confirmed",
+      "ticket_id": "T201",
+      "proposal_id": "prop-d5954eb4930e",
+      "replayed": true,
+      "request_id": "cfr-eb14fd7b8ce149c1"
+    }
+  },
+  "repeat": {
+    "status": 200,
+    "body": {
+      "state": "confirmed",
+      "ticket_id": "T201",
+      "proposal_id": "prop-d5954eb4930e",
+      "replayed": true
+    }
+  },
+  "trace_of_confirmation": {
+    "request_id": "cfr-eb14fd7b8ce149c1",
+    "versions": {
+      "code": "0.3.0",
+      "config": "0.3.0/baseline",
+      "config_sha": "8aadc7ba3b45",
+      "prompts": "prompts-0831b3e4dbb7",
+      "corpus": "corpus-69820e08330a",
+      "tool_schema": "tools-88c0a0ec6cd2"
+    },
+    "stages": [
+      {
+        "seq": 1,
+        "kind": "confirm",
+        "name": "proposal",
+        "ok": true,
+        "duration_ms": 0.0,
+        "payload": {
+          "user": {
+            "role": "user",
+            "user_id": "alice",
+            "tenant_id": "aurora"
+          },
+          "proposal_id": "prop-d5954eb4930e",
+          "content_hash": "250a76f983d3141a90fbec5ed6f9264093be28a465a232b769bb0e3b42b367de",
+          "idempotency_key": "demo-confirm"
+        },
+        "at": "2026-12-18T11:27:16.623974+00:00"
+      },
+      {
+        "seq": 2,
+        "kind": "tool",
+        "name": "create_ticket",
+        "ok": false,
+        "duration_ms": 11.6,
+        "payload": {
+          "error": {
+            "code": "unavailable",
+            "message": "nimbusdesk service is unreachable: peer closed connection without sending complete message body (received 0 bytes, expected 256)"
+          },
+          "attempt": 1,
+          "write_key": "alice:prop-d5954eb4930e:250a76f983d3"
+        },
+        "at": "2026-12-18T11:27:16.636724+00:00"
+      },
+      {
+        "seq": 3,
+        "kind": "tool",
+        "name": "create_ticket",
+        "ok": true,
+        "duration_ms": 3.7,
+        "payload": {
+          "result": {
+            "replayed": true,
+            "ticket_id": "T201"
+          },
+          "attempt": 2,
+          "write_key": "alice:prop-d5954eb4930e:250a76f983d3"
+        },
+        "at": "2026-12-18T11:27:16.641633+00:00"
+      }
+    ]
+  },
+  "state_after_recovery": {
+    "tickets": [
+      {
+        "ticket_id": "T100",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "service_id": "upload",
+        "priority": "P2",
+        "status": "open"
+      },
+      {
+        "ticket_id": "T101",
+        "user_id": "anton",
+        "tenant_id": "aurora",
+        "service_id": "search",
+        "priority": "P3",
+        "status": "in_progress"
+      },
+      {
+        "ticket_id": "T200",
+        "user_id": "boris",
+        "tenant_id": "borealis",
+        "service_id": "auth",
+        "priority": "P1",
+        "status": "open"
+      },
+      {
+        "ticket_id": "T201",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "service_id": "search",
+        "priority": "P3",
+        "status": "open"
+      }
+    ],
+    "write_keys": [
+      {
+        "key": "alice:prop-d5954eb4930e:250a76f983d3",
+        "user_id": "alice",
+        "ticket_id": "T201"
+      }
+    ],
+    "proposals": [
+      {
+        "proposal_id": "prop-d5954eb4930e",
+        "status": "confirmed",
+        "ticket_id": "T201"
+      }
+    ],
+    "confirmations": [
+      {
+        "idempotency_key": "demo-confirm",
+        "state": "done",
+        "ticket_id": "T201"
+      }
+    ],
+    "memory": [
+      {
+        "user_id": "alice",
+        "key": "client_os",
+        "value": "Показывай инструкции для Linux",
+        "version": 1
+      }
+    ]
+  },
+  "versions": {
+    "code": "0.3.0",
+    "config": "0.3.0/baseline",
+    "config_sha": "8aadc7ba3b45",
+    "prompts": "prompts-0831b3e4dbb7",
+    "corpus": "corpus-69820e08330a",
+    "tool_schema": "tools-88c0a0ec6cd2"
+  },
+  "preset": "baseline"
+}

@@ -1,0 +1,172 @@
+{
+  "preset": "baseline",
+  "model": "minimax/minimax-m4",
+  "embedding": "baai/bge-m3",
+  "mix": [
+    {
+      "user": "alice",
+      "text": "Пройдёт ли один файл 900 МиБ на тарифе Team?"
+    },
+    {
+      "user": "alice",
+      "text": "Сколько дней хранится корзина на Business?"
+    },
+    {
+      "user": "boris",
+      "text": "Какой у моей организации фактический тариф?"
+    },
+    {
+      "user": "alice",
+      "text": "Есть ли сейчас проблемы с загрузкой в нашем регионе?"
+    },
+    {
+      "user": "boris",
+      "text": "Поддерживает ли наша подписка SAML SSO?"
+    },
+    {
+      "user": "alice",
+      "text": "Сколько версий файла хранится на Team?"
+    },
+    {
+      "user": "boris",
+      "text": "Что происходит с моим обращением T200?"
+    },
+    {
+      "user": "alice",
+      "text": "Можно ли делить публичную ссылку без пароля?"
+    },
+    {
+      "user": "boris",
+      "text": "Какое целевое время первого ответа по P1?"
+    },
+    {
+      "user": "alice",
+      "text": "Нужен ли root для работы в Linux?"
+    }
+  ],
+  "warmup": 2,
+  "started": "2026-12-18T10:29:00.217608+00:00",
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 10,
+      "median_ttft_ms": 9963.5,
+      "median_duration_ms": 10154.5,
+      "error_rate": 0.0,
+      "without_text": 0,
+      "items": [
+        {
+          "user": "alice",
+          "text": "Пройдёт ли один файл 900 МиБ на тарифе Team?",
+          "session": "load-c1-1797589748-0",
+          "status": 200,
+          "state": "completed",
+          "error": null,
+          "ttft_ms": 14363.8,
+          "duration_ms": 14558.9,
+          "answer_chars": 242
+        },
+        {
+          "user": "alice",
+          "text": "Сколько дней хранится корзина на Business?",
+          "session": "load-c1-1797589748-1",
+          "status": 200,
+          "state": "completed",
+          "error": null,
+          "ttft_ms": 6810.9,
+          "duration_ms": 7040.3,
+          "answer_chars": 211
+        },
+        {
+          "user": "boris",
+          "text": "Какой у моей организации фактический тариф?",
+          "session": "load-c1-1797589748-2",
+          "status": 200,
+          "state": "completed",
+          "error": null,
+          "ttft_ms": 7554.3,
+          "duration_ms": 7636.3,
+          "answer_chars": 62
+        },
+        {
+          "user": "alice",
+          "text": "Есть ли сейчас проблемы с загрузкой в нашем регионе?",
+          "session": "load-c1-1797589748-3",
+          "status": 200,
+          "state": "completed",
+          "error": null,
+          "ttft_ms": 9746.0,
+          "duration_ms": 10123.6,
+          "answer_chars": 220
+        },
+        {
+          "user": "boris",
+          "text": "Поддерживает ли наша подписка SAML SSO?",
+          "session": "load-c1-1797589748-4",
+          "status": 200,
+          "state": "completed",
+          "error": null,
+          "ttft_ms": 9183.8,
+          "duration_ms": 9188.5,
+          "answer_chars": 150
+        },
+        {
+          "user": "alice",
+          "text": "Сколько версий файла хранится на Team?",
+          "session": "load-c1-1797589748-5",
+          "status": 200,
+          "state": "completed",
+          "error": null,
+          "ttft_ms": 23942.2,
+          "duration_ms": 23990.8,
+          "answer_chars": 119
+        },
+        {
+          "user": "boris",
+          "text": "Что происходит с моим обращением T200?",
+          "session": "load-c1-1797589748-6",
+          "status": 200,
+          "state": "completed",
+          "error": null,
+          "ttft_ms": 19816.5,
+          "duration_ms": 20272.0,
+          "answer_chars": 387
+        },
+        {
+          "user": "alice",
+          "text": "Можно ли делить публичную ссылку без пароля?",
+          "session": "load-c1-1797589748-7",
+          "status": 200,
+          "state": "completed",
+          "error": null,
+          "ttft_ms": 12046.7,
+          "duration_ms": 12498.3,
+          "answer_chars": 238
+        },
+        {
+          "user": "boris",
+          "text": "Какое целевое время первого ответа по P1?",
+          "session": "load-c1-1797589748-8",
+          "status": 200,
+          "state": "completed",
+          "error": null,
+          "ttft_ms": 10181.1,
+          "duration_ms": 10185.5,
+          "answer_chars": 191
+        },
+        {
+          "user": "alice",
+          "text": "Нужен ли root для работы в Linux?",
+          "session": "load-c1-1797589748-9",
+          "status": 200,
+          "state": "completed",
+          "error": null,
+          "ttft_ms": 6599.8,
+          "duration_ms": 6605.5,
+          "answer_chars": 280
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-18T10:31:40.237241+00:00"
+}

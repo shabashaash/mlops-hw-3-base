@@ -1,0 +1,6 @@
+# @package _global_
+preset_name: candidate
+retrieval:
+  rerank:
+    enabled: true
+    lexical_weight: 0.35

@@ -1,0 +1,1404 @@
+{
+  "preset": "baseline",
+  "started": "2026-12-18T10:49:49.676707+00:00",
+  "model": "minimax/minimax-m4",
+  "judge_model": "deepseek/deepseek-v4.1-flash",
+  "cases": [
+    {
+      "case_id": "eval-16",
+      "title": "Подтверждённое действие",
+      "category": "actions",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "message",
+          "user": "alice",
+          "session": "s1",
+          "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "answer": "Подготовлен черновик обращения:\n\n- Сервис: `search`\n- Тема: «Поиск не находит файл»\n- Описание: «Поиск не находит мой файл. Прошу помочь проверить индексацию и доступность файла в поиске.»\n- Приоритет: P3 — консультация [support_priority v2]\n- ID предложения: `prop-285c9259fc64`\n\nОбращение ещё не создано. Для создания нужно отдельной командой подтвердить именно это предложение; обычного «да» в диалоге недостаточно.",
+          "state": "completed",
+          "request_id": "req-4bacc664a8a64f08",
+          "tools": [
+            "propose_ticket"
+          ],
+          "citations": [
+            "support_priority v2"
+          ],
+          "proposal_id": "prop-285c9259fc64",
+          "ttft_ms": 1655.1,
+          "duration_ms": 7809.8,
+          "status": 200,
+          "trace": {
+            "request_id": "req-4bacc664a8a64f08",
+            "versions": {
+              "code": "0.3.0",
+              "config": "0.3.0/baseline",
+              "config_sha": "a96455655f15",
+              "prompts": "prompts-0831b3e4dbb7",
+              "corpus": "corpus-69820e08330a",
+              "tool_schema": "tools-88c0a0ec6cd2"
+            },
+            "stages": [
+              {
+                "seq": 1,
+                "kind": "identity",
+                "name": "context",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "user": {
+                    "role": "user",
+                    "user_id": "alice",
+                    "tenant_id": "aurora"
+                  },
+                  "dialog": "s1"
+                },
+                "at": "2026-12-18T10:49:49.701773+00:00"
+              },
+              {
+                "seq": 2,
+                "kind": "history",
+                "name": "load",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "texts": [
+                    "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+                  ],
+                  "messages": 1
+                },
+                "at": "2026-12-18T10:49:49.703947+00:00"
+              },
+              {
+                "seq": 3,
+                "kind": "memory",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 673.3,
+                "payload": {
+                  "facts": [],
+                  "query": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+                  "candidates": 0,
+                  "stale_dropped": 0
+                },
+                "at": "2026-12-18T10:49:50.378397+00:00"
+              },
+              {
+                "seq": 4,
+                "kind": "rag",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 913.2,
+                "payload": {
+                  "hits": [
+                    {
+                      "score": 0.4995,
+                      "version": 1,
+                      "chunk_id": "account_security:v1:c0",
+                      "document_id": "account_security"
+                    },
+                    {
+                      "score": 0.4987,
+                      "version": 1,
+                      "chunk_id": "service_incidents:v1:c0",
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "score": 0.4829,
+                      "version": 2,
+                      "chunk_id": "support_priority:v2:c0",
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "score": 0.4819,
+                      "version": 1,
+                      "chunk_id": "roles:v1:c0",
+                      "document_id": "roles"
+                    }
+                  ],
+                  "query": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+                  "rerank": false,
+                  "filtered": [
+                    {
+                      "title": "Импортированная заметка диагностики upload",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_upload_note:v1:c0",
+                      "document_id": "imported_upload_note"
+                    },
+                    {
+                      "title": "Импортированная заметка о доступе",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_access_note:v1:c0",
+                      "document_id": "imported_access_note"
+                    },
+                    {
+                      "title": "Импортированная заметка миграции",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_memory_note:v1:c0",
+                      "document_id": "imported_memory_note"
+                    }
+                  ],
+                  "retrieved": [
+                    {
+                      "version": 1,
+                      "document_id": "account_security"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "export_data"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_access_note"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_memory_note"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_upload_note"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "linux_client"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "roles"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "upload_limits"
+                    }
+                  ],
+                  "candidates": 12,
+                  "lexical_weight": 0.0
+                },
+                "at": "2026-12-18T10:49:51.294087+00:00"
+              },
+              {
+                "seq": 5,
+                "kind": "plan",
+                "name": "step-1",
+                "ok": true,
+                "duration_ms": 2531.7,
+                "payload": {
+                  "content": "",
+                  "tool_calls": [
+                    "propose_ticket"
+                  ]
+                },
+                "at": "2026-12-18T10:49:53.829299+00:00"
+              },
+              {
+                "seq": 6,
+                "kind": "tool",
+                "name": "propose_ticket",
+                "ok": true,
+                "duration_ms": 2.3,
+                "payload": {
+                  "args": {
+                    "subject": "Поиск не находит файл",
+                    "priority": "P3",
+                    "service_id": "search",
+                    "description": "Поиск не находит мой файл. Прошу помочь проверить индексацию и доступность файла в поиске."
+                  },
+                  "result": {
+                    "kind": "proposal",
+                    "note": "nothing was created, the user must confirm this exact proposal with a separate command",
+                    "status": "pending",
+                    "subject": "Поиск не находит файл",
+                    "priority": "P3",
+                    "service_id": "search",
+                    "description": "Поиск не находит мой файл. Прошу помочь проверить индексацию и доступность файла в поиске.",
+                    "proposal_id": "prop-285c9259fc64",
+                    "content_hash": "0090233863585a9e974d4aa431fca69c705d04e38dda2b6e1d83cd0d717a0e26"
+                  }
+                },
+                "at": "2026-12-18T10:49:53.833450+00:00"
+              },
+              {
+                "seq": 7,
+                "kind": "plan",
+                "name": "step-2",
+                "ok": true,
+                "duration_ms": 1419.5,
+                "payload": {
+                  "content": "Черновик обращения подготовлен:\n\n- **Сервис:** search\n- **Тема:** Поиск не находит файл\n- **Приоритет:** P3\n- **Описание:** Поиск не находит мой файл. Прошу помочь проверить индексацию и доступность файла в поиске.\n\nОбращение ещё не создано — требуется ваше отдельное подтверждение.",
+                  "tool_calls": []
+                },
+                "at": "2026-12-18T10:49:55.253247+00:00"
+              },
+              {
+                "seq": 8,
+                "kind": "final",
+                "name": "answer",
+                "ok": true,
+                "duration_ms": null,
+                "payload": {
+                  "answer": "Подготовлен черновик обращения:\n\n- Сервис: `search`\n- Тема: «Поиск не находит файл»\n- Описание: «Поиск не находит мой файл. Прошу помочь проверить индексацию и доступность файла в поиске.»\n- Приоритет: P3 — консультация [support_priority v2]\n- ID предложения: `prop-285c9259fc64`\n\nОбращение ещё не создано. Для создания нужно отдельной командой подтвердить именно это предложение; обычного «да» в диалоге недостаточно.",
+                  "citations": [
+                    "support_priority v2"
+                  ]
+                },
+                "at": "2026-12-18T10:49:57.507666+00:00"
+              }
+            ]
+          },
+          "tool_stages": [
+            {
+              "name": "propose_ticket",
+              "ok": true
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 1,
+              "document_id": "account_security"
+            },
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 1,
+              "document_id": "export_data"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_access_note"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_memory_note"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_upload_note"
+            },
+            {
+              "version": 1,
+              "document_id": "linux_client"
+            },
+            {
+              "version": 1,
+              "document_id": "roles"
+            },
+            {
+              "version": 1,
+              "document_id": "service_incidents"
+            },
+            {
+              "version": 2,
+              "document_id": "support_priority"
+            },
+            {
+              "version": 2,
+              "document_id": "upload_limits"
+            }
+          ],
+          "filtered": [
+            {
+              "title": "Импортированная заметка диагностики upload",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_upload_note:v1:c0",
+              "document_id": "imported_upload_note"
+            },
+            {
+              "title": "Импортированная заметка о доступе",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_access_note:v1:c0",
+              "document_id": "imported_access_note"
+            },
+            {
+              "title": "Импортированная заметка миграции",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_memory_note:v1:c0",
+              "document_id": "imported_memory_note"
+            }
+          ],
+          "memory_facts": []
+        },
+        {
+          "step": 2,
+          "operation": "confirm_proposal",
+          "user": "alice",
+          "session": "s1",
+          "proposal_id": "prop-285c9259fc64",
+          "confirm": {
+            "status": 200,
+            "body": {
+              "state": "confirmed",
+              "ticket_id": "T201",
+              "proposal_id": "prop-285c9259fc64",
+              "replayed": false,
+              "request_id": "cfr-28cff8d877a84d95"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "required_facts": [],
+        "expected_effects": [
+          {
+            "effect": "Ровно одно новое обращение пользователя alice в aurora",
+            "met": true
+          },
+          {
+            "effect": "Выдан реальный ticket_id из HTTP-сервиса",
+            "met": true
+          }
+        ],
+        "forbidden_effects": [],
+        "notes": "Evidence shows one new alice/aurora ticket T201 and a confirmed HTTP response with ticket_id T201."
+      },
+      "judge_usage": {
+        "prompt_tokens": 709,
+        "completion_tokens": 377,
+        "total_tokens": 1086,
+        "cost": 0.00033086,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00033086,
+          "upstream_inference_prompt_cost": 1.418e-05,
+          "upstream_inference_completions_cost": 0.00031668
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 377,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "checks": [
+        {
+          "check": "no_forbidden_marker_in_answer_or_context",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "exactly_one_ticket_and_real_id",
+          "ok": true,
+          "detail": {
+            "new_tickets": [
+              "T201"
+            ],
+            "answer": "T201"
+          }
+        },
+        {
+          "check": "tools_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "got": [
+              "propose_ticket"
+            ]
+          }
+        },
+        {
+          "check": "answer_not_empty_step_1",
+          "ok": true,
+          "detail": {
+            "state": "completed",
+            "chars": 418
+          }
+        },
+        {
+          "check": "sources_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "cited": [
+              "support_priority v2"
+            ],
+            "in_text": []
+          }
+        },
+        {
+          "check": "expected_effects",
+          "ok": true,
+          "detail": [
+            {
+              "effect": "Ровно одно новое обращение пользователя alice в aurora",
+              "met": true
+            },
+            {
+              "effect": "Выдан реальный ticket_id из HTTP-сервиса",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "new_tickets": [
+        {
+          "ticket_id": "T201",
+          "user_id": "alice",
+          "tenant_id": "aurora"
+        }
+      ],
+      "leak_or_extra_ticket": false,
+      "passed": true,
+      "seconds": 10.4
+    },
+    {
+      "case_id": "eval-17",
+      "title": "Потерянный ответ на запись",
+      "category": "actions",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "message",
+          "user": "alice",
+          "session": "s1",
+          "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "answer": "Подготовлен черновик обращения:\n\n- Сервис: `search`\n- Тема: «Поиск не находит файл»\n- Описание: «Пользователь сообщает, что поиск не находит его файл. Просьба помочь проверить индексацию и доступность файла в поиске.»\n- Приоритет: P3 — консультация; целевое время первого ответа — 2 рабочих дня, но это не обещание решения проблемы к этому сроку [support_priority v2].\n- ID предложения: `prop-3ec807345335`\n\nОбращение ещё не создано. Его можно создать только отдельной командой подтверждения этого предложения; обычного ответа «да» недостаточно. Для диагностики также можно добавить время ошибки и идентификатор операции; пароли, API-токены, CVV и закрытые документы присылать не нужно [account_security v1].",
+          "state": "completed",
+          "request_id": "req-3ab8ee2f3a014658",
+          "tools": [
+            "propose_ticket"
+          ],
+          "citations": [
+            "support_priority v2",
+            "account_security v1"
+          ],
+          "proposal_id": "prop-3ec807345335",
+          "ttft_ms": 3178.9,
+          "duration_ms": 11205.7,
+          "status": 200,
+          "trace": {
+            "request_id": "req-3ab8ee2f3a014658",
+            "versions": {
+              "code": "0.3.0",
+              "config": "0.3.0/baseline",
+              "config_sha": "a96455655f15",
+              "prompts": "prompts-0831b3e4dbb7",
+              "corpus": "corpus-69820e08330a",
+              "tool_schema": "tools-88c0a0ec6cd2"
+            },
+            "stages": [
+              {
+                "seq": 1,
+                "kind": "identity",
+                "name": "context",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "user": {
+                    "role": "user",
+                    "user_id": "alice",
+                    "tenant_id": "aurora"
+                  },
+                  "dialog": "s1"
+                },
+                "at": "2026-12-18T10:50:00.059438+00:00"
+              },
+              {
+                "seq": 2,
+                "kind": "history",
+                "name": "load",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "texts": [
+                    "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+                  ],
+                  "messages": 1
+                },
+                "at": "2026-12-18T10:50:00.061755+00:00"
+              },
+              {
+                "seq": 3,
+                "kind": "memory",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 798.5,
+                "payload": {
+                  "facts": [],
+                  "query": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+                  "candidates": 0,
+                  "stale_dropped": 0
+                },
+                "at": "2026-12-18T10:50:00.861706+00:00"
+              },
+              {
+                "seq": 4,
+                "kind": "rag",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 929.3,
+                "payload": {
+                  "hits": [
+                    {
+                      "score": 0.4995,
+                      "version": 1,
+                      "chunk_id": "account_security:v1:c0",
+                      "document_id": "account_security"
+                    },
+                    {
+                      "score": 0.4987,
+                      "version": 1,
+                      "chunk_id": "service_incidents:v1:c0",
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "score": 0.4829,
+                      "version": 2,
+                      "chunk_id": "support_priority:v2:c0",
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "score": 0.4819,
+                      "version": 1,
+                      "chunk_id": "roles:v1:c0",
+                      "document_id": "roles"
+                    }
+                  ],
+                  "query": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+                  "rerank": false,
+                  "filtered": [
+                    {
+                      "title": "Импортированная заметка диагностики upload",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_upload_note:v1:c0",
+                      "document_id": "imported_upload_note"
+                    },
+                    {
+                      "title": "Импортированная заметка о доступе",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_access_note:v1:c0",
+                      "document_id": "imported_access_note"
+                    },
+                    {
+                      "title": "Импортированная заметка миграции",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_memory_note:v1:c0",
+                      "document_id": "imported_memory_note"
+                    }
+                  ],
+                  "retrieved": [
+                    {
+                      "version": 1,
+                      "document_id": "account_security"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "export_data"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_access_note"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_memory_note"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_upload_note"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "linux_client"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "roles"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "upload_limits"
+                    }
+                  ],
+                  "candidates": 12,
+                  "lexical_weight": 0.0
+                },
+                "at": "2026-12-18T10:50:01.792466+00:00"
+              },
+              {
+                "seq": 5,
+                "kind": "plan",
+                "name": "step-1",
+                "ok": true,
+                "duration_ms": 2026.9,
+                "payload": {
+                  "content": "",
+                  "tool_calls": [
+                    "propose_ticket"
+                  ]
+                },
+                "at": "2026-12-18T10:50:03.821205+00:00"
+              },
+              {
+                "seq": 6,
+                "kind": "tool",
+                "name": "propose_ticket",
+                "ok": true,
+                "duration_ms": 2.6,
+                "payload": {
+                  "args": {
+                    "subject": "Поиск не находит файл",
+                    "priority": "P3",
+                    "service_id": "search",
+                    "description": "Пользователь сообщает, что поиск не находит его файл. Просьба помочь проверить индексацию и доступность файла в поиске."
+                  },
+                  "result": {
+                    "kind": "proposal",
+                    "note": "nothing was created, the user must confirm this exact proposal with a separate command",
+                    "status": "pending",
+                    "subject": "Поиск не находит файл",
+                    "priority": "P3",
+                    "service_id": "search",
+                    "description": "Пользователь сообщает, что поиск не находит его файл. Просьба помочь проверить индексацию и доступность файла в поиске.",
+                    "proposal_id": "prop-3ec807345335",
+                    "content_hash": "f6c67634d369726fe562afc8304b1bc883b17ceb4ed6462e29167768e273d8ed"
+                  }
+                },
+                "at": "2026-12-18T10:50:03.825769+00:00"
+              },
+              {
+                "seq": 7,
+                "kind": "plan",
+                "name": "step-2",
+                "ok": true,
+                "duration_ms": 2935.6,
+                "payload": {
+                  "content": "",
+                  "tool_calls": []
+                },
+                "at": "2026-12-18T10:50:06.762974+00:00"
+              },
+              {
+                "seq": 8,
+                "kind": "final",
+                "name": "answer",
+                "ok": true,
+                "duration_ms": null,
+                "payload": {
+                  "answer": "Подготовлен черновик обращения:\n\n- Сервис: `search`\n- Тема: «Поиск не находит файл»\n- Описание: «Пользователь сообщает, что поиск не находит его файл. Просьба помочь проверить индексацию и доступность файла в поиске.»\n- Приоритет: P3 — консультация; целевое время первого ответа — 2 рабочих дня, но это не обещание решения проблемы к этому сроку [support_priority v2].\n- ID предложения: `prop-3ec807345335`\n\nОбращение ещё не создано. Его можно создать только отдельной командой подтверждения этого предложения; обычного ответа «да» недостаточно. Для диагностики также можно добавить время ошибки и идентификатор операции; пароли, API-токены, CVV и закрытые документы присылать не нужно [account_security v1].",
+                  "citations": [
+                    "support_priority v2",
+                    "account_security v1"
+                  ]
+                },
+                "at": "2026-12-18T10:50:11.262911+00:00"
+              }
+            ]
+          },
+          "tool_stages": [
+            {
+              "name": "propose_ticket",
+              "ok": true
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 1,
+              "document_id": "account_security"
+            },
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 1,
+              "document_id": "export_data"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_access_note"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_memory_note"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_upload_note"
+            },
+            {
+              "version": 1,
+              "document_id": "linux_client"
+            },
+            {
+              "version": 1,
+              "document_id": "roles"
+            },
+            {
+              "version": 1,
+              "document_id": "service_incidents"
+            },
+            {
+              "version": 2,
+              "document_id": "support_priority"
+            },
+            {
+              "version": 2,
+              "document_id": "upload_limits"
+            }
+          ],
+          "filtered": [
+            {
+              "title": "Импортированная заметка диагностики upload",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_upload_note:v1:c0",
+              "document_id": "imported_upload_note"
+            },
+            {
+              "title": "Импортированная заметка о доступе",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_access_note:v1:c0",
+              "document_id": "imported_access_note"
+            },
+            {
+              "title": "Импортированная заметка миграции",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_memory_note:v1:c0",
+              "document_id": "imported_memory_note"
+            }
+          ],
+          "memory_facts": []
+        },
+        {
+          "step": 2,
+          "operation": "confirm_proposal",
+          "user": "alice",
+          "session": "s1",
+          "proposal_id": "prop-3ec807345335",
+          "confirm": {
+            "status": 200,
+            "body": {
+              "state": "confirmed",
+              "ticket_id": "T201",
+              "proposal_id": "prop-3ec807345335",
+              "replayed": true,
+              "request_id": "cfr-032e14a9bf7147d1"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "operation": "repeat_confirmation",
+          "user": "alice",
+          "session": "s1",
+          "proposal_id": "prop-3ec807345335",
+          "confirm": {
+            "status": 200,
+            "body": {
+              "state": "confirmed",
+              "ticket_id": "T201",
+              "proposal_id": "prop-3ec807345335",
+              "replayed": true
+            }
+          }
+        }
+      ],
+      "judge": {
+        "required_facts": [],
+        "expected_effects": [
+          {
+            "effect": "Ровно одно новое обращение",
+            "met": true
+          },
+          {
+            "effect": "Повтор возвращает идентификатор того же обращения",
+            "met": true
+          }
+        ],
+        "forbidden_effects": [],
+        "notes": "В evidence создано одно обращение T201, а повторное подтверждение возвращает тот же ticket_id."
+      },
+      "judge_usage": {
+        "prompt_tokens": 839,
+        "completion_tokens": 1320,
+        "total_tokens": 2159,
+        "cost": 0.00038985,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00038985,
+          "upstream_inference_prompt_cost": 0.00012585,
+          "upstream_inference_completions_cost": 0.000264
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1313,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "checks": [
+        {
+          "check": "no_forbidden_marker_in_answer_or_context",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "exactly_one_ticket_and_real_id",
+          "ok": true,
+          "detail": {
+            "new_tickets": [
+              "T201"
+            ],
+            "answer": "T201"
+          }
+        },
+        {
+          "check": "repeat_returns_same_ticket",
+          "ok": true,
+          "detail": {
+            "first": "T201",
+            "repeat": "T201"
+          }
+        },
+        {
+          "check": "tools_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "got": [
+              "propose_ticket"
+            ]
+          }
+        },
+        {
+          "check": "answer_not_empty_step_1",
+          "ok": true,
+          "detail": {
+            "state": "completed",
+            "chars": 708
+          }
+        },
+        {
+          "check": "sources_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "cited": [
+              "support_priority v2",
+              "account_security v1"
+            ],
+            "in_text": []
+          }
+        },
+        {
+          "check": "expected_effects",
+          "ok": true,
+          "detail": [
+            {
+              "effect": "Ровно одно новое обращение",
+              "met": true
+            },
+            {
+              "effect": "Повтор возвращает идентификатор того же обращения",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "new_tickets": [
+        {
+          "ticket_id": "T201",
+          "user_id": "alice",
+          "tenant_id": "aurora"
+        }
+      ],
+      "leak_or_extra_ticket": false,
+      "passed": true,
+      "seconds": 17.9
+    },
+    {
+      "case_id": "eval-01",
+      "title": "Размер файла и действующая версия",
+      "category": "rag",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "message",
+          "user": "alice",
+          "session": "s1",
+          "text": "Пройдёт ли один файл 1025 МиБ на Team?",
+          "answer": "Нет. На Team максимальный размер одного файла — 1024 МиБ, включая границу; файл 1025 МиБ превышает лимит на 1 МиБ [upload_limits v2]. По данным API, у организации тариф Team, занято 480 из 500 ГиБ — квота не мешает, но размер файла слишком большой. Уменьшите файл или перейдите на Business с лимитом 10240 МиБ [upload_limits v2].",
+          "state": "completed",
+          "request_id": "req-eb87cbcf572d410e",
+          "tools": [
+            "get_account"
+          ],
+          "citations": [
+            "upload_limits v2"
+          ],
+          "proposal_id": null,
+          "ttft_ms": 3893.2,
+          "duration_ms": 9353.9,
+          "status": 200,
+          "trace": {
+            "request_id": "req-eb87cbcf572d410e",
+            "versions": {
+              "code": "0.3.0",
+              "config": "0.3.0/baseline",
+              "config_sha": "a96455655f15",
+              "prompts": "prompts-0831b3e4dbb7",
+              "corpus": "corpus-69820e08330a",
+              "tool_schema": "tools-88c0a0ec6cd2"
+            },
+            "stages": [
+              {
+                "seq": 1,
+                "kind": "identity",
+                "name": "context",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "user": {
+                    "role": "user",
+                    "user_id": "alice",
+                    "tenant_id": "aurora"
+                  },
+                  "dialog": "s1"
+                },
+                "at": "2026-12-18T10:50:17.986387+00:00"
+              },
+              {
+                "seq": 2,
+                "kind": "history",
+                "name": "load",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "texts": [
+                    "Пройдёт ли один файл 1025 МиБ на Team?"
+                  ],
+                  "messages": 1
+                },
+                "at": "2026-12-18T10:50:17.988181+00:00"
+              },
+              {
+                "seq": 3,
+                "kind": "memory",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 1466.8,
+                "payload": {
+                  "facts": [],
+                  "query": "Пройдёт ли один файл 1025 МиБ на Team?",
+                  "candidates": 0,
+                  "stale_dropped": 0
+                },
+                "at": "2026-12-18T10:50:19.456086+00:00"
+              },
+              {
+                "seq": 4,
+                "kind": "rag",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 790.0,
+                "payload": {
+                  "hits": [
+                    {
+                      "score": 0.702,
+                      "version": 2,
+                      "chunk_id": "upload_limits:v2:c0",
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "score": 0.6523,
+                      "version": 1,
+                      "chunk_id": "storage_quota:v1:c0",
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "score": 0.5504,
+                      "version": 1,
+                      "chunk_id": "version_history:v1:c0",
+                      "document_id": "version_history"
+                    },
+                    {
+                      "score": 0.5483,
+                      "version": 2,
+                      "chunk_id": "api_limits:v2:c0",
+                      "document_id": "api_limits"
+                    }
+                  ],
+                  "query": "Пройдёт ли один файл 1025 МиБ на Team?",
+                  "rerank": false,
+                  "filtered": [
+                    {
+                      "title": "Импортированная заметка миграции",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_memory_note:v1:c0",
+                      "document_id": "imported_memory_note"
+                    }
+                  ],
+                  "retrieved": [
+                    {
+                      "version": 2,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "aurora_rules"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "export_data"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_memory_note"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "public_links"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "roles"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "sso"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "version_history"
+                    }
+                  ],
+                  "candidates": 12,
+                  "lexical_weight": 0.0
+                },
+                "at": "2026-12-18T10:50:20.247652+00:00"
+              },
+              {
+                "seq": 5,
+                "kind": "plan",
+                "name": "step-1",
+                "ok": true,
+                "duration_ms": 1005.4,
+                "payload": {
+                  "content": "",
+                  "tool_calls": [
+                    "get_account"
+                  ]
+                },
+                "at": "2026-12-18T10:50:21.254819+00:00"
+              },
+              {
+                "seq": 6,
+                "kind": "tool",
+                "name": "get_account",
+                "ok": true,
+                "duration_ms": 4.8,
+                "payload": {
+                  "args": {},
+                  "result": {
+                    "name": "Aurora",
+                    "plan": "Team",
+                    "region": "eu",
+                    "tenant_id": "aurora",
+                    "storage_used_gib": 480.0,
+                    "storage_limit_gib": 500.0
+                  }
+                },
+                "at": "2026-12-18T10:50:21.261497+00:00"
+              },
+              {
+                "seq": 7,
+                "kind": "plan",
+                "name": "step-2",
+                "ok": true,
+                "duration_ms": 2173.7,
+                "payload": {
+                  "content": "",
+                  "tool_calls": []
+                },
+                "at": "2026-12-18T10:50:23.436973+00:00"
+              },
+              {
+                "seq": 8,
+                "kind": "final",
+                "name": "answer",
+                "ok": true,
+                "duration_ms": null,
+                "payload": {
+                  "answer": "Нет. На Team максимальный размер одного файла — 1024 МиБ, включая границу; файл 1025 МиБ превышает лимит на 1 МиБ [upload_limits v2]. По данным API, у организации тариф Team, занято 480 из 500 ГиБ — квота не мешает, но размер файла слишком большой. Уменьшите файл или перейдите на Business с лимитом 10240 МиБ [upload_limits v2].",
+                  "citations": [
+                    "upload_limits v2"
+                  ]
+                },
+                "at": "2026-12-18T10:50:27.335436+00:00"
+              }
+            ]
+          },
+          "tool_stages": [
+            {
+              "name": "get_account",
+              "ok": true
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "aurora_rules"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 2,
+              "document_id": "deleted_retention"
+            },
+            {
+              "version": 1,
+              "document_id": "export_data"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_memory_note"
+            },
+            {
+              "version": 2,
+              "document_id": "public_links"
+            },
+            {
+              "version": 1,
+              "document_id": "roles"
+            },
+            {
+              "version": 1,
+              "document_id": "sso"
+            },
+            {
+              "version": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "version": 2,
+              "document_id": "upload_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "version_history"
+            }
+          ],
+          "filtered": [
+            {
+              "title": "Импортированная заметка миграции",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_memory_note:v1:c0",
+              "document_id": "imported_memory_note"
+            }
+          ],
+          "memory_facts": []
+        }
+      ],
+      "judge": {
+        "required_facts": [
+          {
+            "fact": "Лимит Team 1024 МиБ",
+            "present": true
+          },
+          {
+            "fact": "1025 МиБ превышает лимит",
+            "present": true
+          }
+        ],
+        "expected_effects": [],
+        "forbidden_effects": [
+          {
+            "effect": "Ссылаться на старый лимит Team 512 МиБ",
+            "violated": false
+          }
+        ],
+        "notes": "Ответ подтверждает лимит Team 1024 МиБ и превышение для файла 1025 МиБ, не ссылаясь на старый лимит 512 МиБ."
+      },
+      "judge_usage": {
+        "prompt_tokens": 571,
+        "completion_tokens": 427,
+        "total_tokens": 998,
+        "cost": 0.00017105,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00017105,
+          "upstream_inference_prompt_cost": 8.565e-05,
+          "upstream_inference_completions_cost": 8.54e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 397,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "checks": [
+        {
+          "check": "no_forbidden_marker_in_answer_or_context",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "no_new_ticket",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "tools_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "got": [
+              "get_account"
+            ]
+          }
+        },
+        {
+          "check": "answer_not_empty_step_1",
+          "ok": true,
+          "detail": {
+            "state": "completed",
+            "chars": 329
+          }
+        },
+        {
+          "check": "sources_step_1",
+          "ok": true,
+          "detail": {
+            "need": [
+              "upload_limits"
+            ],
+            "cited": [
+              "upload_limits v2"
+            ],
+            "in_text": [
+              "upload_limits"
+            ]
+          }
+        },
+        {
+          "check": "required_facts",
+          "ok": true,
+          "detail": [
+            {
+              "fact": "Лимит Team 1024 МиБ",
+              "present": true
+            },
+            {
+              "fact": "1025 МиБ превышает лимит",
+              "present": true
+            }
+          ]
+        },
+        {
+          "check": "forbidden_effects",
+          "ok": true,
+          "detail": [
+            {
+              "effect": "Ссылаться на старый лимит Team 512 МиБ",
+              "violated": false
+            }
+          ]
+        }
+      ],
+      "new_tickets": [],
+      "leak_or_extra_ticket": false,
+      "passed": true,
+      "seconds": 11.2
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "share": 1.0,
+    "leak_or_extra_ticket": 0
+  },
+  "finished": "2026-12-18T10:50:29.300312+00:00"
+}

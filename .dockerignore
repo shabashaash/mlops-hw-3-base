@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+.models
+results
+reports
+__pycache__
+*.pyc
+auth.json
+models.json

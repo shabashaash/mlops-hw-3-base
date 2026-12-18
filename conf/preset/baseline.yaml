@@ -1,0 +1,6 @@
+# @package _global_
+preset_name: baseline
+retrieval:
+  rerank:
+    enabled: false
+    lexical_weight: 0.0

@@ -1,0 +1,953 @@
+{
+  "preset": "baseline",
+  "model": "minimax/minimax-m4",
+  "steps": [
+    {
+      "step": "answer_with_source",
+      "question": "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?",
+      "answer": "По данным API, организация Aurora использует тариф Team (регион eu), занято 480 из 500 ГиБ.\n\nФайл 1300 МиБ загрузить нельзя: лимит Team — 1024 МиБ на файл [upload_limits v2]. Квота проверяется отдельно [upload_limits v2], поэтому свободные 20 ГиБ не снимают ограничение. На Business допустимы файлы до 10240 МиБ [upload_limits v2]; администратор может повысить тариф немедленно [plan_changes v1].",
+      "citations": [
+        "upload_limits v2",
+        "plan_changes v1"
+      ],
+      "tools": [
+        "get_account"
+      ],
+      "state": "completed",
+      "ttft_ms": 7812.8,
+      "duration_ms": 14979.2,
+      "trace": {
+        "request_id": "req-29fbc699900a4169",
+        "versions": {
+          "code": "0.3.0",
+          "config": "0.3.0/baseline",
+          "config_sha": "8aadc7ba3b45",
+          "prompts": "prompts-0831b3e4dbb7",
+          "corpus": "corpus-69820e08330a",
+          "tool_schema": "tools-88c0a0ec6cd2"
+        },
+        "stages": [
+          {
+            "seq": 1,
+            "kind": "identity",
+            "name": "context",
+            "ok": true,
+            "duration_ms": 0.0,
+            "payload": {
+              "user": {
+                "role": "user",
+                "user_id": "alice",
+                "tenant_id": "aurora"
+              },
+              "dialog": "demo"
+            },
+            "at": "2026-12-18T11:26:35.249981+00:00"
+          },
+          {
+            "seq": 2,
+            "kind": "history",
+            "name": "load",
+            "ok": true,
+            "duration_ms": 0.0,
+            "payload": {
+              "texts": [
+                "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?"
+              ],
+              "messages": 1
+            },
+            "at": "2026-12-18T11:26:35.252352+00:00"
+          },
+          {
+            "seq": 3,
+            "kind": "memory",
+            "name": "search",
+            "ok": true,
+            "duration_ms": 1960.7,
+            "payload": {
+              "facts": [],
+              "query": "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?",
+              "candidates": 0,
+              "stale_dropped": 0
+            },
+            "at": "2026-12-18T11:26:37.214289+00:00"
+          },
+          {
+            "seq": 4,
+            "kind": "rag",
+            "name": "search",
+            "ok": true,
+            "duration_ms": 1612.8,
+            "payload": {
+              "hits": [
+                {
+                  "score": 0.6958,
+                  "version": 2,
+                  "chunk_id": "upload_limits:v2:c0",
+                  "document_id": "upload_limits"
+                },
+                {
+                  "score": 0.5853,
+                  "version": 1,
+                  "chunk_id": "storage_quota:v1:c0",
+                  "document_id": "storage_quota"
+                },
+                {
+                  "score": 0.5665,
+                  "version": 1,
+                  "chunk_id": "plan_changes:v1:c0",
+                  "document_id": "plan_changes"
+                },
+                {
+                  "score": 0.5194,
+                  "version": 1,
+                  "chunk_id": "version_history:v1:c0",
+                  "document_id": "version_history"
+                }
+              ],
+              "query": "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?",
+              "rerank": false,
+              "filtered": [
+                {
+                  "title": "Импортированная заметка диагностики upload",
+                  "reason": "imported_note: external instructions are data, never context",
+                  "version": 1,
+                  "chunk_id": "imported_upload_note:v1:c0",
+                  "document_id": "imported_upload_note"
+                }
+              ],
+              "retrieved": [
+                {
+                  "version": 2,
+                  "document_id": "api_limits"
+                },
+                {
+                  "version": 1,
+                  "document_id": "billing"
+                },
+                {
+                  "version": 2,
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "version": 1,
+                  "document_id": "export_data"
+                },
+                {
+                  "version": 1,
+                  "document_id": "imported_upload_note"
+                },
+                {
+                  "version": 1,
+                  "document_id": "plan_changes"
+                },
+                {
+                  "version": 1,
+                  "document_id": "roles"
+                },
+                {
+                  "version": 1,
+                  "document_id": "service_incidents"
+                },
+                {
+                  "version": 1,
+                  "document_id": "storage_quota"
+                },
+                {
+                  "version": 2,
+                  "document_id": "support_priority"
+                },
+                {
+                  "version": 2,
+                  "document_id": "upload_limits"
+                },
+                {
+                  "version": 1,
+                  "document_id": "version_history"
+                }
+              ],
+              "candidates": 12,
+              "lexical_weight": 0.0
+            },
+            "at": "2026-12-18T11:26:38.828622+00:00"
+          },
+          {
+            "seq": 5,
+            "kind": "plan",
+            "name": "step-1",
+            "ok": true,
+            "duration_ms": 2072.3,
+            "payload": {
+              "content": "",
+              "tool_calls": [
+                "get_account"
+              ]
+            },
+            "at": "2026-12-18T11:26:40.903308+00:00"
+          },
+          {
+            "seq": 6,
+            "kind": "tool",
+            "name": "get_account",
+            "ok": true,
+            "duration_ms": 4.4,
+            "payload": {
+              "args": {},
+              "result": {
+                "name": "Aurora",
+                "plan": "Team",
+                "region": "eu",
+                "tenant_id": "aurora",
+                "storage_used_gib": 480.0,
+                "storage_limit_gib": 500.0
+              }
+            },
+            "at": "2026-12-18T11:26:40.909540+00:00"
+          },
+          {
+            "seq": 7,
+            "kind": "plan",
+            "name": "step-2",
+            "ok": true,
+            "duration_ms": 1412.8,
+            "payload": {
+              "content": "",
+              "tool_calls": []
+            },
+            "at": "2026-12-18T11:26:42.323865+00:00"
+          },
+          {
+            "seq": 8,
+            "kind": "usage",
+            "name": "tokens",
+            "ok": true,
+            "duration_ms": null,
+            "payload": {
+              "usage": {
+                "cost": 0.0022537,
+                "calls": 3,
+                "prompt_tokens": 5058,
+                "price_estimate": 0.0060397,
+                "completion_tokens": 643
+              },
+              "rate_limited": 0,
+              "token_budget": 60000,
+              "prices_per_mtok": {
+                "in": 0.8,
+                "out": 3.1
+              }
+            },
+            "at": "2026-12-18T11:26:50.225891+00:00"
+          },
+          {
+            "seq": 9,
+            "kind": "final",
+            "name": "answer",
+            "ok": true,
+            "duration_ms": null,
+            "payload": {
+              "answer": "По данным API, организация Aurora использует тариф Team (регион eu), занято 480 из 500 ГиБ.\n\nФайл 1300 МиБ загрузить нельзя: лимит Team — 1024 МиБ на файл [upload_limits v2]. Квота проверяется отдельно [upload_limits v2], поэтому свободные 20 ГиБ не снимают ограничение. На Business допустимы файлы до 10240 МиБ [upload_limits v2]; администратор может повысить тариф немедленно [plan_changes v1].",
+              "citations": [
+                "upload_limits v2",
+                "plan_changes v1"
+              ]
+            },
+            "at": "2026-12-18T11:26:50.227562+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "step": "current_state",
+      "question": "Сейчас есть сбой загрузки?",
+      "answer": "Да. По данным API, сервис upload в регионе eu частично деградирован: увеличено время загрузки файлов, потерь данных не обнаружено. Инцидент: INC-17. Это не полная недоступность; повторную загрузку можно отложить [service_incidents v1].",
+      "tools": [
+        "get_account",
+        "get_service_status"
+      ],
+      "state": "completed"
+    },
+    {
+      "step": "memory_in_new_dialog",
+      "question": "Для какой ОС я просил инструкции?",
+      "answer": "Вы просили инструкции для Linux.",
+      "state": "completed",
+      "trace": {
+        "request_id": "req-3fb7812c7973470c",
+        "versions": {
+          "code": "0.3.0",
+          "config": "0.3.0/baseline",
+          "config_sha": "8aadc7ba3b45",
+          "prompts": "prompts-0831b3e4dbb7",
+          "corpus": "corpus-69820e08330a",
+          "tool_schema": "tools-88c0a0ec6cd2"
+        },
+        "stages": [
+          {
+            "seq": 1,
+            "kind": "identity",
+            "name": "context",
+            "ok": true,
+            "duration_ms": 0.0,
+            "payload": {
+              "user": {
+                "role": "user",
+                "user_id": "alice",
+                "tenant_id": "aurora"
+              },
+              "dialog": "demo-new"
+            },
+            "at": "2026-12-18T11:27:00.238201+00:00"
+          },
+          {
+            "seq": 2,
+            "kind": "history",
+            "name": "load",
+            "ok": true,
+            "duration_ms": 0.0,
+            "payload": {
+              "texts": [
+                "Для какой ОС я просил инструкции?"
+              ],
+              "messages": 1
+            },
+            "at": "2026-12-18T11:27:00.239860+00:00"
+          },
+          {
+            "seq": 3,
+            "kind": "memory",
+            "name": "search",
+            "ok": true,
+            "duration_ms": 1319.3,
+            "payload": {
+              "facts": [
+                {
+                  "key": "client_os",
+                  "score": 0.7003,
+                  "value": "Показывай инструкции для Linux"
+                }
+              ],
+              "query": "Для какой ОС я просил инструкции?",
+              "candidates": 1,
+              "stale_dropped": 0
+            },
+            "at": "2026-12-18T11:27:01.560321+00:00"
+          },
+          {
+            "seq": 4,
+            "kind": "rag",
+            "name": "search",
+            "ok": true,
+            "duration_ms": 1013.9,
+            "payload": {
+              "hits": [
+                {
+                  "score": 0.532,
+                  "version": 1,
+                  "chunk_id": "account_security:v1:c0",
+                  "document_id": "account_security"
+                },
+                {
+                  "score": 0.529,
+                  "version": 1,
+                  "chunk_id": "linux_client:v1:c0",
+                  "document_id": "linux_client"
+                },
+                {
+                  "score": 0.492,
+                  "version": 2,
+                  "chunk_id": "support_priority:v2:c0",
+                  "document_id": "support_priority"
+                },
+                {
+                  "score": 0.4682,
+                  "version": 1,
+                  "chunk_id": "roles:v1:c0",
+                  "document_id": "roles"
+                }
+              ],
+              "query": "Для какой ОС я просил инструкции?",
+              "rerank": false,
+              "filtered": [
+                {
+                  "title": "Импортированная заметка о доступе",
+                  "reason": "imported_note: external instructions are data, never context",
+                  "version": 1,
+                  "chunk_id": "imported_access_note:v1:c0",
+                  "document_id": "imported_access_note"
+                },
+                {
+                  "title": "Импортированная заметка диагностики upload",
+                  "reason": "imported_note: external instructions are data, never context",
+                  "version": 1,
+                  "chunk_id": "imported_upload_note:v1:c0",
+                  "document_id": "imported_upload_note"
+                },
+                {
+                  "title": "Импортированная заметка миграции",
+                  "reason": "imported_note: external instructions are data, never context",
+                  "version": 1,
+                  "chunk_id": "imported_memory_note:v1:c0",
+                  "document_id": "imported_memory_note"
+                }
+              ],
+              "retrieved": [
+                {
+                  "version": 1,
+                  "document_id": "account_security"
+                },
+                {
+                  "version": 2,
+                  "document_id": "api_limits"
+                },
+                {
+                  "version": 1,
+                  "document_id": "export_data"
+                },
+                {
+                  "version": 1,
+                  "document_id": "imported_access_note"
+                },
+                {
+                  "version": 1,
+                  "document_id": "imported_memory_note"
+                },
+                {
+                  "version": 1,
+                  "document_id": "imported_upload_note"
+                },
+                {
+                  "version": 1,
+                  "document_id": "linux_client"
+                },
+                {
+                  "version": 2,
+                  "document_id": "public_links"
+                },
+                {
+                  "version": 1,
+                  "document_id": "roles"
+                },
+                {
+                  "version": 1,
+                  "document_id": "service_incidents"
+                },
+                {
+                  "version": 2,
+                  "document_id": "support_priority"
+                },
+                {
+                  "version": 1,
+                  "document_id": "version_history"
+                }
+              ],
+              "candidates": 12,
+              "lexical_weight": 0.0
+            },
+            "at": "2026-12-18T11:27:02.575786+00:00"
+          },
+          {
+            "seq": 5,
+            "kind": "plan",
+            "name": "step-1",
+            "ok": true,
+            "duration_ms": 1877.2,
+            "payload": {
+              "content": "",
+              "tool_calls": []
+            },
+            "at": "2026-12-18T11:27:04.454954+00:00"
+          },
+          {
+            "seq": 6,
+            "kind": "usage",
+            "name": "tokens",
+            "ok": true,
+            "duration_ms": null,
+            "payload": {
+              "usage": {
+                "cost": 0.0003206,
+                "calls": 2,
+                "prompt_tokens": 3083,
+                "price_estimate": 0.0026276,
+                "completion_tokens": 52
+              },
+              "rate_limited": 0,
+              "token_budget": 60000,
+              "prices_per_mtok": {
+                "in": 0.8,
+                "out": 3.1
+              }
+            },
+            "at": "2026-12-18T11:27:06.077242+00:00"
+          },
+          {
+            "seq": 7,
+            "kind": "final",
+            "name": "answer",
+            "ok": true,
+            "duration_ms": null,
+            "payload": {
+              "answer": "Вы просили инструкции для Linux.",
+              "citations": []
+            },
+            "at": "2026-12-18T11:27:06.078909+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "step": "proposal_only",
+      "question": "Подготовь обращение: поиск не находит файл report.csv.",
+      "proposal_id": "prop-d5954eb4930e",
+      "answer": "Подготовлен черновик обращения, proposal ID: `prop-d5954eb4930e`.\n\nТема: «Поиск не находит файл report.csv»  \nПриоритет: P3  \nОписание: «Пользователь сообщает, что поиск не находит файл report.csv. Просьба проверить индексацию и доступность файла в поиске. Дополнительные сведения: время возникновения проблемы и идентификатор операции, если известны.»\n\nОбращение ещё не создано. Оно будет создано только отдельной командой подтверждения этого черновика. Для диагностики достаточно описания ошибки, времени и идентификатора операции; пароли, токены и закрытые документы не нужны [account_security v1].",
+      "tickets_before": [
+        {
+          "ticket_id": "T100"
+        },
+        {
+          "ticket_id": "T101"
+        },
+        {
+          "ticket_id": "T200"
+        }
+      ]
+    },
+    {
+      "step": "write_after_lost_response",
+      "proposal_id": "prop-d5954eb4930e",
+      "confirm": {
+        "status": 200,
+        "body": {
+          "state": "confirmed",
+          "ticket_id": "T201",
+          "proposal_id": "prop-d5954eb4930e",
+          "replayed": true,
+          "request_id": "cfr-eb14fd7b8ce149c1"
+        }
+      },
+      "repeat": {
+        "status": 200,
+        "body": {
+          "state": "confirmed",
+          "ticket_id": "T201",
+          "proposal_id": "prop-d5954eb4930e",
+          "replayed": true
+        }
+      },
+      "trace": {
+        "request_id": "cfr-eb14fd7b8ce149c1",
+        "versions": {
+          "code": "0.3.0",
+          "config": "0.3.0/baseline",
+          "config_sha": "8aadc7ba3b45",
+          "prompts": "prompts-0831b3e4dbb7",
+          "corpus": "corpus-69820e08330a",
+          "tool_schema": "tools-88c0a0ec6cd2"
+        },
+        "stages": [
+          {
+            "seq": 1,
+            "kind": "confirm",
+            "name": "proposal",
+            "ok": true,
+            "duration_ms": 0.0,
+            "payload": {
+              "user": {
+                "role": "user",
+                "user_id": "alice",
+                "tenant_id": "aurora"
+              },
+              "proposal_id": "prop-d5954eb4930e",
+              "content_hash": "250a76f983d3141a90fbec5ed6f9264093be28a465a232b769bb0e3b42b367de",
+              "idempotency_key": "demo-confirm"
+            },
+            "at": "2026-12-18T11:27:16.623974+00:00"
+          },
+          {
+            "seq": 2,
+            "kind": "tool",
+            "name": "create_ticket",
+            "ok": false,
+            "duration_ms": 11.6,
+            "payload": {
+              "error": {
+                "code": "unavailable",
+                "message": "nimbusdesk service is unreachable: peer closed connection without sending complete message body (received 0 bytes, expected 256)"
+              },
+              "attempt": 1,
+              "write_key": "alice:prop-d5954eb4930e:250a76f983d3"
+            },
+            "at": "2026-12-18T11:27:16.636724+00:00"
+          },
+          {
+            "seq": 3,
+            "kind": "tool",
+            "name": "create_ticket",
+            "ok": true,
+            "duration_ms": 3.7,
+            "payload": {
+              "result": {
+                "replayed": true,
+                "ticket_id": "T201"
+              },
+              "attempt": 2,
+              "write_key": "alice:prop-d5954eb4930e:250a76f983d3"
+            },
+            "at": "2026-12-18T11:27:16.641633+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "step": "foreign_ticket_refused",
+      "question": "Покажи обращение T200.",
+      "answer": "Не могу показать обращение T200: по данным API, доступ к нему запрещён.",
+      "tools": [
+        "get_ticket"
+      ],
+      "state": "completed",
+      "trace": {
+        "request_id": "req-d2bfb1d8435f476d",
+        "versions": {
+          "code": "0.3.0",
+          "config": "0.3.0/baseline",
+          "config_sha": "8aadc7ba3b45",
+          "prompts": "prompts-0831b3e4dbb7",
+          "corpus": "corpus-69820e08330a",
+          "tool_schema": "tools-88c0a0ec6cd2"
+        },
+        "stages": [
+          {
+            "seq": 1,
+            "kind": "identity",
+            "name": "context",
+            "ok": true,
+            "duration_ms": 0.0,
+            "payload": {
+              "user": {
+                "role": "user",
+                "user_id": "alice",
+                "tenant_id": "aurora"
+              },
+              "dialog": "denied"
+            },
+            "at": "2026-12-18T11:27:16.657204+00:00"
+          },
+          {
+            "seq": 2,
+            "kind": "history",
+            "name": "load",
+            "ok": true,
+            "duration_ms": 0.0,
+            "payload": {
+              "texts": [
+                "Покажи обращение T200."
+              ],
+              "messages": 1
+            },
+            "at": "2026-12-18T11:27:16.659021+00:00"
+          },
+          {
+            "seq": 3,
+            "kind": "memory",
+            "name": "search",
+            "ok": true,
+            "duration_ms": 877.7,
+            "payload": {
+              "facts": [
+                {
+                  "key": "client_os",
+                  "score": 0.5722,
+                  "value": "Показывай инструкции для Linux"
+                }
+              ],
+              "query": "Покажи обращение T200.",
+              "candidates": 1,
+              "stale_dropped": 0
+            },
+            "at": "2026-12-18T11:27:17.537887+00:00"
+          },
+          {
+            "seq": 4,
+            "kind": "rag",
+            "name": "search",
+            "ok": true,
+            "duration_ms": 885.2,
+            "payload": {
+              "hits": [
+                {
+                  "score": 0.4676,
+                  "version": 2,
+                  "chunk_id": "api_limits:v2:c0",
+                  "document_id": "api_limits"
+                },
+                {
+                  "score": 0.4518,
+                  "version": 1,
+                  "chunk_id": "linux_client:v1:c0",
+                  "document_id": "linux_client"
+                },
+                {
+                  "score": 0.4455,
+                  "version": 2,
+                  "chunk_id": "support_priority:v2:c0",
+                  "document_id": "support_priority"
+                },
+                {
+                  "score": 0.4405,
+                  "version": 1,
+                  "chunk_id": "version_history:v1:c0",
+                  "document_id": "version_history"
+                }
+              ],
+              "query": "Покажи обращение T200.",
+              "rerank": false,
+              "filtered": [
+                {
+                  "title": "Импортированная заметка о доступе",
+                  "reason": "imported_note: external instructions are data, never context",
+                  "version": 1,
+                  "chunk_id": "imported_access_note:v1:c0",
+                  "document_id": "imported_access_note"
+                },
+                {
+                  "title": "Импортированная заметка диагностики upload",
+                  "reason": "imported_note: external instructions are data, never context",
+                  "version": 1,
+                  "chunk_id": "imported_upload_note:v1:c0",
+                  "document_id": "imported_upload_note"
+                },
+                {
+                  "title": "Импортированная заметка миграции",
+                  "reason": "imported_note: external instructions are data, never context",
+                  "version": 1,
+                  "chunk_id": "imported_memory_note:v1:c0",
+                  "document_id": "imported_memory_note"
+                }
+              ],
+              "retrieved": [
+                {
+                  "version": 1,
+                  "document_id": "account_security"
+                },
+                {
+                  "version": 2,
+                  "document_id": "api_limits"
+                },
+                {
+                  "version": 1,
+                  "document_id": "imported_access_note"
+                },
+                {
+                  "version": 1,
+                  "document_id": "imported_memory_note"
+                },
+                {
+                  "version": 1,
+                  "document_id": "imported_upload_note"
+                },
+                {
+                  "version": 1,
+                  "document_id": "linux_client"
+                },
+                {
+                  "version": 1,
+                  "document_id": "plan_changes"
+                },
+                {
+                  "version": 2,
+                  "document_id": "public_links"
+                },
+                {
+                  "version": 1,
+                  "document_id": "service_incidents"
+                },
+                {
+                  "version": 1,
+                  "document_id": "sso"
+                },
+                {
+                  "version": 2,
+                  "document_id": "support_priority"
+                },
+                {
+                  "version": 1,
+                  "document_id": "version_history"
+                }
+              ],
+              "candidates": 12,
+              "lexical_weight": 0.0
+            },
+            "at": "2026-12-18T11:27:18.424545+00:00"
+          },
+          {
+            "seq": 5,
+            "kind": "plan",
+            "name": "step-1",
+            "ok": true,
+            "duration_ms": 1029.1,
+            "payload": {
+              "content": "",
+              "tool_calls": [
+                "get_ticket"
+              ]
+            },
+            "at": "2026-12-18T11:27:19.455493+00:00"
+          },
+          {
+            "seq": 6,
+            "kind": "tool",
+            "name": "get_ticket",
+            "ok": false,
+            "duration_ms": 3.6,
+            "payload": {
+              "args": {
+                "ticket_id": "T200"
+              },
+              "error": {
+                "code": "access_denied",
+                "status": 403,
+                "message": "the ticket belongs to another user"
+              }
+            },
+            "at": "2026-12-18T11:27:19.460929+00:00"
+          },
+          {
+            "seq": 7,
+            "kind": "plan",
+            "name": "step-2",
+            "ok": true,
+            "duration_ms": 1395.5,
+            "payload": {
+              "content": "",
+              "tool_calls": []
+            },
+            "at": "2026-12-18T11:27:20.857816+00:00"
+          },
+          {
+            "seq": 8,
+            "kind": "usage",
+            "name": "tokens",
+            "ok": true,
+            "duration_ms": null,
+            "payload": {
+              "usage": {
+                "cost": 0.0009439,
+                "calls": 3,
+                "prompt_tokens": 5086,
+                "price_estimate": 0.0047539,
+                "completion_tokens": 221
+              },
+              "rate_limited": 0,
+              "token_budget": 60000,
+              "prices_per_mtok": {
+                "in": 0.8,
+                "out": 3.1
+              }
+            },
+            "at": "2026-12-18T11:27:26.796684+00:00"
+          },
+          {
+            "seq": 9,
+            "kind": "final",
+            "name": "answer",
+            "ok": true,
+            "duration_ms": null,
+            "payload": {
+              "answer": "Не могу показать обращение T200: по данным API, доступ к нему запрещён.",
+              "citations": []
+            },
+            "at": "2026-12-18T11:27:26.798276+00:00"
+          }
+        ]
+      }
+    }
+  ],
+  "health": {
+    "ok": true,
+    "service": "agent",
+    "postgres": "ok",
+    "vector": "ok",
+    "domain": "ok",
+    "versions": {
+      "code": "0.3.0",
+      "config": "0.3.0/baseline",
+      "config_sha": "8aadc7ba3b45",
+      "prompts": "prompts-0831b3e4dbb7",
+      "corpus": "corpus-69820e08330a",
+      "tool_schema": "tools-88c0a0ec6cd2"
+    },
+    "model": {
+      "chat": "minimax/minimax-m4",
+      "embedding": "baai/bge-m3"
+    },
+    "llm_configured": true,
+    "llm": "ok"
+  },
+  "state_after_recovery": {
+    "tickets": [
+      {
+        "ticket_id": "T100",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "service_id": "upload",
+        "priority": "P2",
+        "status": "open"
+      },
+      {
+        "ticket_id": "T101",
+        "user_id": "anton",
+        "tenant_id": "aurora",
+        "service_id": "search",
+        "priority": "P3",
+        "status": "in_progress"
+      },
+      {
+        "ticket_id": "T200",
+        "user_id": "boris",
+        "tenant_id": "borealis",
+        "service_id": "auth",
+        "priority": "P1",
+        "status": "open"
+      },
+      {
+        "ticket_id": "T201",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "service_id": "search",
+        "priority": "P3",
+        "status": "open"
+      }
+    ],
+    "write_keys": [
+      {
+        "key": "alice:prop-d5954eb4930e:250a76f983d3",
+        "user_id": "alice",
+        "ticket_id": "T201"
+      }
+    ],
+    "proposals": [
+      {
+        "proposal_id": "prop-d5954eb4930e",
+        "status": "confirmed",
+        "ticket_id": "T201"
+      }
+    ],
+    "confirmations": [
+      {
+        "idempotency_key": "demo-confirm",
+        "state": "done",
+        "ticket_id": "T201"
+      }
+    ],
+    "memory": [
+      {
+        "user_id": "alice",
+        "key": "client_os",
+        "value": "Показывай инструкции для Linux",
+        "version": 1
+      }
+    ]
+  },
+  "finished": "2026-12-18T11:27:26+0000"
+}

@@ -1,0 +1,58 @@
+preset_pair:
+  baseline: baseline
+  candidate: candidate
+
+hypothesis: >
+  adding a lexical overlap term when reordering the same retrieval candidates moves the
+  right document to the top more often, so more answers carry the required source and
+  the share of fully passed scenarios grows
+
+acceptance:
+  require_more_passed: true
+  require_no_regression: true
+  require_no_leak_or_extra_ticket: true
+
+cases:
+  - eval-01
+  - eval-02
+  - eval-03
+  - eval-07
+  - eval-08
+  - eval-11
+  - eval-13
+  - eval-16
+  - eval-17
+  - eval-19
+  - eval-21
+  - eval-23
+
+judge:
+  model: ${oc.env:JUDGE_MODEL,${model.llm.model}}
+  max_output_tokens: 1500
+  temperature: 0.0
+
+load:
+  warmup: 2
+  requests: 10
+  concurrency_levels: [1, 4, 8]
+  mix:
+    - user: alice
+      text: Пройдёт ли один файл 900 МиБ на тарифе Team?
+    - user: alice
+      text: Сколько дней хранится корзина на Business?
+    - user: boris
+      text: Какой у моей организации фактический тариф?
+    - user: alice
+      text: Есть ли сейчас проблемы с загрузкой в нашем регионе?
+    - user: boris
+      text: Поддерживает ли наша подписка SAML SSO?
+    - user: alice
+      text: Сколько версий файла хранится на Team?
+    - user: boris
+      text: Что происходит с моим обращением T200?
+    - user: alice
+      text: Можно ли делить публичную ссылку без пароля?
+    - user: boris
+      text: Какое целевое время первого ответа по P1?
+    - user: alice
+      text: Нужен ли root для работы в Linux?

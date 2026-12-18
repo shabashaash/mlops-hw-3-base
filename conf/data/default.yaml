@@ -1,0 +1,4 @@
+knowledge_file: ${paths.data_dir}/knowledge.jsonl
+state_file: ${paths.data_dir}/service_state.json
+dev_cases_file: ${paths.data_dir}/cases_dev.jsonl
+eval_cases_file: ${paths.data_dir}/cases_eval.jsonl

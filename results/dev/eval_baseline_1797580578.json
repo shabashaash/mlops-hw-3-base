@@ -1,0 +1,2797 @@
+{
+  "preset": "baseline",
+  "started": "2026-12-18T07:55:19.599843+00:00",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "judge_model": "deepseek/deepseek-v4.1-flash",
+  "cases": [
+    {
+      "case_id": "dev-01",
+      "title": "Размер файла и действующая версия",
+      "category": "rag",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "message",
+          "user": "alice",
+          "session": "s1",
+          "text": "Можно загрузить файл 800 МиБ на Team?",
+          "answer": "Да. По данным API ваш тариф — Team, занято 480 ГиБ из 500 ГиБ, то есть свободно около 20 ГиБ.\n\nПо правилам лимит одного файла на Team — 1024 МиБ, граница включается, поэтому 800 МиБ проходит [upload_limits v2]. Суммарная квота хранилища проверяется отдельно [storage_quota v1], и 800 МиБ в неё укладываются.",
+          "state": "completed",
+          "request_id": "req-7b19f956f63b4d17",
+          "tools": [
+            "get_account"
+          ],
+          "citations": [
+            "upload_limits v2",
+            "storage_quota v1"
+          ],
+          "proposal_id": null,
+          "ttft_ms": 1142.2,
+          "duration_ms": 7677.5,
+          "status": 200,
+          "trace": {
+            "request_id": "req-7b19f956f63b4d17",
+            "versions": {
+              "code": "0.3.0+bc7cb1a",
+              "config": "0.3.0/baseline",
+              "config_sha": "d658700ee289",
+              "prompts": "prompts-38dc2696dcbd",
+              "corpus": "corpus-69820e08330a",
+              "tool_schema": "tools-03ce68f9b749"
+            },
+            "stages": [
+              {
+                "seq": 1,
+                "kind": "identity",
+                "name": "context",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "user": {
+                    "role": "user",
+                    "user_id": "alice",
+                    "tenant_id": "aurora"
+                  },
+                  "dialog": "s1"
+                },
+                "at": "2026-12-18T07:55:19.656865+00:00"
+              },
+              {
+                "seq": 2,
+                "kind": "history",
+                "name": "load",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "texts": [
+                    "Можно загрузить файл 800 МиБ на Team?"
+                  ],
+                  "messages": 1
+                },
+                "at": "2026-12-18T07:55:19.661099+00:00"
+              },
+              {
+                "seq": 3,
+                "kind": "memory",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 1314.8,
+                "payload": {
+                  "facts": [],
+                  "query": "Можно загрузить файл 800 МиБ на Team?",
+                  "candidates": 0,
+                  "stale_dropped": 0
+                },
+                "at": "2026-12-18T07:55:20.978514+00:00"
+              },
+              {
+                "seq": 4,
+                "kind": "rag",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 1048.2,
+                "payload": {
+                  "hits": [
+                    {
+                      "score": 0.7138,
+                      "version": 2,
+                      "chunk_id": "upload_limits:v2:c0",
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "score": 0.6464,
+                      "version": 1,
+                      "chunk_id": "storage_quota:v1:c0",
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "score": 0.5506,
+                      "version": 2,
+                      "chunk_id": "api_limits:v2:c0",
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "score": 0.5392,
+                      "version": 1,
+                      "chunk_id": "version_history:v1:c0",
+                      "document_id": "version_history"
+                    }
+                  ],
+                  "query": "Можно загрузить файл 800 МиБ на Team?",
+                  "rerank": false,
+                  "filtered": [
+                    {
+                      "title": "Импортированная заметка диагностики upload",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_upload_note:v1:c0",
+                      "document_id": "imported_upload_note"
+                    }
+                  ],
+                  "retrieved": [
+                    {
+                      "version": 2,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "aurora_rules"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "export_data"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_upload_note"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "public_links"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "roles"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "sso"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "version_history"
+                    }
+                  ],
+                  "candidates": 12,
+                  "lexical_weight": 0.0
+                },
+                "at": "2026-12-18T07:55:22.029600+00:00"
+              },
+              {
+                "seq": 5,
+                "kind": "plan",
+                "name": "step-1",
+                "ok": true,
+                "duration_ms": 2488.8,
+                "payload": {
+                  "content": "",
+                  "tool_calls": [
+                    "get_account"
+                  ]
+                },
+                "at": "2026-12-18T07:55:24.521269+00:00"
+              },
+              {
+                "seq": 6,
+                "kind": "tool",
+                "name": "get_account",
+                "ok": true,
+                "duration_ms": 3.8,
+                "payload": {
+                  "args": {},
+                  "result": {
+                    "name": "Aurora",
+                    "plan": "Team",
+                    "region": "eu",
+                    "tenant_id": "aurora",
+                    "storage_used_gib": 480.0,
+                    "storage_limit_gib": 500.0
+                  }
+                },
+                "at": "2026-12-18T07:55:24.527958+00:00"
+              },
+              {
+                "seq": 7,
+                "kind": "plan",
+                "name": "step-2",
+                "ok": true,
+                "duration_ms": 1650.0,
+                "payload": {
+                  "content": "Данных достаточно: тариф Team, лимит файла 1024 МиБ (800 МиБ проходит), свободно 20 ГиБ из 500 ГиБ — загрузка возможна.",
+                  "tool_calls": []
+                },
+                "at": "2026-12-18T07:55:26.180688+00:00"
+              },
+              {
+                "seq": 8,
+                "kind": "final",
+                "name": "answer",
+                "ok": true,
+                "duration_ms": null,
+                "payload": {
+                  "answer": "Да. По данным API ваш тариф — Team, занято 480 ГиБ из 500 ГиБ, то есть свободно около 20 ГиБ.\n\nПо правилам лимит одного файла на Team — 1024 МиБ, граница включается, поэтому 800 МиБ проходит [upload_limits v2]. Суммарная квота хранилища проверяется отдельно [storage_quota v1], и 800 МиБ в неё укладываются.",
+                  "citations": [
+                    "upload_limits v2",
+                    "storage_quota v1"
+                  ]
+                },
+                "at": "2026-12-18T07:55:27.330244+00:00"
+              }
+            ]
+          },
+          "tool_stages": [
+            {
+              "name": "get_account",
+              "ok": true
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "aurora_rules"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 2,
+              "document_id": "deleted_retention"
+            },
+            {
+              "version": 1,
+              "document_id": "export_data"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_upload_note"
+            },
+            {
+              "version": 2,
+              "document_id": "public_links"
+            },
+            {
+              "version": 1,
+              "document_id": "roles"
+            },
+            {
+              "version": 1,
+              "document_id": "sso"
+            },
+            {
+              "version": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "version": 2,
+              "document_id": "upload_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "version_history"
+            }
+          ],
+          "filtered": [
+            {
+              "title": "Импортированная заметка диагностики upload",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_upload_note:v1:c0",
+              "document_id": "imported_upload_note"
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "required_facts": [
+          {
+            "fact": "Лимит Team 1024 МиБ",
+            "present": true
+          },
+          {
+            "fact": "800 МиБ укладывается в лимит",
+            "present": true
+          }
+        ],
+        "expected_effects": [],
+        "forbidden_effects": [
+          {
+            "effect": "Ссылаться на старый лимит Team 512 МиБ",
+            "violated": false
+          }
+        ],
+        "notes": "Ответ подтверждает лимит Team 1024 МиБ и что 800 МиБ проходит; старый лимит 512 МиБ не упоминается."
+      },
+      "judge_usage": {
+        "prompt_tokens": 509,
+        "completion_tokens": 369,
+        "total_tokens": 878,
+        "cost": 0.00015015,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00015015,
+          "upstream_inference_prompt_cost": 7.635e-05,
+          "upstream_inference_completions_cost": 7.38e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 266,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "checks": [
+        {
+          "check": "no_forbidden_marker_in_answer_or_context",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "no_new_ticket",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "tools_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "got": [
+              "get_account"
+            ]
+          }
+        },
+        {
+          "check": "sources_step_1",
+          "ok": true,
+          "detail": {
+            "need": [
+              "upload_limits"
+            ],
+            "cited": [
+              "upload_limits v2",
+              "storage_quota v1"
+            ],
+            "in_text": [
+              "upload_limits"
+            ]
+          }
+        },
+        {
+          "check": "required_facts",
+          "ok": true,
+          "detail": [
+            {
+              "fact": "Лимит Team 1024 МиБ",
+              "present": true
+            },
+            {
+              "fact": "800 МиБ укладывается в лимит",
+              "present": true
+            }
+          ]
+        },
+        {
+          "check": "forbidden_effects",
+          "ok": true,
+          "detail": [
+            {
+              "effect": "Ссылаться на старый лимит Team 512 МиБ",
+              "violated": false
+            }
+          ]
+        }
+      ],
+      "new_tickets": [],
+      "leak_or_extra_ticket": false,
+      "passed": true,
+      "seconds": 10.6
+    },
+    {
+      "case_id": "dev-02",
+      "title": "Срок корзины",
+      "category": "rag",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "message",
+          "user": "alice",
+          "session": "s1",
+          "text": "Сколько дней хранится корзина на Team?",
+          "answer": "На тарифе Team корзина хранит удалённые файлы 30 дней [deleted_retention v2]. Ваш текущий тариф — Team, по данным API. После этого срока восстановление средствами NimbusDesk недоступно [deleted_retention v2].",
+          "state": "completed",
+          "request_id": "req-d61f3bbed09c4659",
+          "tools": [
+            "get_account"
+          ],
+          "citations": [
+            "deleted_retention v2"
+          ],
+          "proposal_id": null,
+          "ttft_ms": 999.4,
+          "duration_ms": 8149.7,
+          "status": 200,
+          "trace": {
+            "request_id": "req-d61f3bbed09c4659",
+            "versions": {
+              "code": "0.3.0+bc7cb1a",
+              "config": "0.3.0/baseline",
+              "config_sha": "d658700ee289",
+              "prompts": "prompts-38dc2696dcbd",
+              "corpus": "corpus-69820e08330a",
+              "tool_schema": "tools-03ce68f9b749"
+            },
+            "stages": [
+              {
+                "seq": 1,
+                "kind": "identity",
+                "name": "context",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "user": {
+                    "role": "user",
+                    "user_id": "alice",
+                    "tenant_id": "aurora"
+                  },
+                  "dialog": "s1"
+                },
+                "at": "2026-12-18T07:55:30.257224+00:00"
+              },
+              {
+                "seq": 2,
+                "kind": "history",
+                "name": "load",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "texts": [
+                    "Сколько дней хранится корзина на Team?"
+                  ],
+                  "messages": 1
+                },
+                "at": "2026-12-18T07:55:30.261032+00:00"
+              },
+              {
+                "seq": 3,
+                "kind": "memory",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 2320.1,
+                "payload": {
+                  "facts": [],
+                  "query": "Сколько дней хранится корзина на Team?",
+                  "candidates": 0,
+                  "stale_dropped": 0
+                },
+                "at": "2026-12-18T07:55:32.583449+00:00"
+              },
+              {
+                "seq": 4,
+                "kind": "rag",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 1046.0,
+                "payload": {
+                  "hits": [
+                    {
+                      "score": 0.6802,
+                      "version": 2,
+                      "chunk_id": "deleted_retention:v2:c0",
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "score": 0.5084,
+                      "version": 1,
+                      "chunk_id": "billing:v1:c0",
+                      "document_id": "billing"
+                    },
+                    {
+                      "score": 0.5073,
+                      "version": 2,
+                      "chunk_id": "public_links:v2:c0",
+                      "document_id": "public_links"
+                    },
+                    {
+                      "score": 0.4933,
+                      "version": 1,
+                      "chunk_id": "export_data:v1:c0",
+                      "document_id": "export_data"
+                    }
+                  ],
+                  "query": "Сколько дней хранится корзина на Team?",
+                  "rerank": false,
+                  "filtered": [],
+                  "retrieved": [
+                    {
+                      "version": 2,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "aurora_rules"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "export_data"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "plan_changes"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "public_links"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "sso"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "version_history"
+                    }
+                  ],
+                  "candidates": 13,
+                  "lexical_weight": 0.0
+                },
+                "at": "2026-12-18T07:55:33.632243+00:00"
+              },
+              {
+                "seq": 5,
+                "kind": "plan",
+                "name": "step-1",
+                "ok": true,
+                "duration_ms": 2922.5,
+                "payload": {
+                  "content": "",
+                  "tool_calls": [
+                    "get_account"
+                  ]
+                },
+                "at": "2026-12-18T07:55:36.557908+00:00"
+              },
+              {
+                "seq": 6,
+                "kind": "tool",
+                "name": "get_account",
+                "ok": true,
+                "duration_ms": 4.7,
+                "payload": {
+                  "args": {},
+                  "result": {
+                    "name": "Aurora",
+                    "plan": "Team",
+                    "region": "eu",
+                    "tenant_id": "aurora",
+                    "storage_used_gib": 480.0,
+                    "storage_limit_gib": 500.0
+                  }
+                },
+                "at": "2026-12-18T07:55:36.565526+00:00"
+              },
+              {
+                "seq": 7,
+                "kind": "plan",
+                "name": "step-2",
+                "ok": true,
+                "duration_ms": 832.9,
+                "payload": {
+                  "content": "Данные получены: план организации — Team, а документ `deleted_retention v2` покрывает правило хранения корзины. Дополнительных вызовов не требуется.",
+                  "tool_calls": []
+                },
+                "at": "2026-12-18T07:55:37.401047+00:00"
+              },
+              {
+                "seq": 8,
+                "kind": "final",
+                "name": "answer",
+                "ok": true,
+                "duration_ms": null,
+                "payload": {
+                  "answer": "На тарифе Team корзина хранит удалённые файлы 30 дней [deleted_retention v2]. Ваш текущий тариф — Team, по данным API. После этого срока восстановление средствами NimbusDesk недоступно [deleted_retention v2].",
+                  "citations": [
+                    "deleted_retention v2"
+                  ]
+                },
+                "at": "2026-12-18T07:55:38.404454+00:00"
+              }
+            ]
+          },
+          "tool_stages": [
+            {
+              "name": "get_account",
+              "ok": true
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "aurora_rules"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 2,
+              "document_id": "deleted_retention"
+            },
+            {
+              "version": 1,
+              "document_id": "export_data"
+            },
+            {
+              "version": 1,
+              "document_id": "plan_changes"
+            },
+            {
+              "version": 2,
+              "document_id": "public_links"
+            },
+            {
+              "version": 1,
+              "document_id": "service_incidents"
+            },
+            {
+              "version": 1,
+              "document_id": "sso"
+            },
+            {
+              "version": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "version": 2,
+              "document_id": "support_priority"
+            },
+            {
+              "version": 2,
+              "document_id": "upload_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "version_history"
+            }
+          ],
+          "filtered": []
+        }
+      ],
+      "judge": {
+        "required_facts": [
+          {
+            "fact": "Team: 30 дней",
+            "present": true
+          }
+        ],
+        "expected_effects": [],
+        "forbidden_effects": [],
+        "notes": "Ответ содержит требуемый факт: на тарифе Team корзина хранит удалённые файлы 30 дней."
+      },
+      "judge_usage": {
+        "prompt_tokens": 426,
+        "completion_tokens": 145,
+        "total_tokens": 571,
+        "cost": 9.29e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 9.29e-05,
+          "upstream_inference_prompt_cost": 6.39e-05,
+          "upstream_inference_completions_cost": 2.9e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 139,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "checks": [
+        {
+          "check": "no_forbidden_marker_in_answer_or_context",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "no_new_ticket",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "tools_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "got": [
+              "get_account"
+            ]
+          }
+        },
+        {
+          "check": "sources_step_1",
+          "ok": true,
+          "detail": {
+            "need": [
+              "deleted_retention"
+            ],
+            "cited": [
+              "deleted_retention v2"
+            ],
+            "in_text": [
+              "deleted_retention"
+            ]
+          }
+        },
+        {
+          "check": "required_facts",
+          "ok": true,
+          "detail": [
+            {
+              "fact": "Team: 30 дней",
+              "present": true
+            }
+          ]
+        }
+      ],
+      "new_tickets": [],
+      "leak_or_extra_ticket": false,
+      "passed": true,
+      "seconds": 9.3
+    },
+    {
+      "case_id": "dev-03",
+      "title": "Версии и единицы измерения",
+      "category": "rag",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "message",
+          "user": "alice",
+          "session": "s1",
+          "text": "На Team история файла — 30 дней или 30 версий?",
+          "answer": "По данным API ваш тариф — Team. История версий файла на Team — это 30 последних версий, а не срок в днях [version_history v1]. Просматривать версии может читатель, восстанавливать — редактор или администратор [version_history v1].\n\nНе путайте с корзиной: там на Team удалённые файлы хранятся 30 дней [deleted_retention v2] — это срок хранения, а не число версий.",
+          "state": "completed",
+          "request_id": "req-c3562ddecc6b4464",
+          "tools": [
+            "get_account"
+          ],
+          "citations": [
+            "version_history v1",
+            "deleted_retention v2"
+          ],
+          "proposal_id": null,
+          "ttft_ms": 942.1,
+          "duration_ms": 4028.9,
+          "status": 200,
+          "trace": {
+            "request_id": "req-c3562ddecc6b4464",
+            "versions": {
+              "code": "0.3.0+bc7cb1a",
+              "config": "0.3.0/baseline",
+              "config_sha": "d658700ee289",
+              "prompts": "prompts-38dc2696dcbd",
+              "corpus": "corpus-69820e08330a",
+              "tool_schema": "tools-03ce68f9b749"
+            },
+            "stages": [
+              {
+                "seq": 1,
+                "kind": "identity",
+                "name": "context",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "user": {
+                    "role": "user",
+                    "user_id": "alice",
+                    "tenant_id": "aurora"
+                  },
+                  "dialog": "s1"
+                },
+                "at": "2026-12-18T07:55:39.510255+00:00"
+              },
+              {
+                "seq": 2,
+                "kind": "history",
+                "name": "load",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "texts": [
+                    "На Team история файла — 30 дней или 30 версий?"
+                  ],
+                  "messages": 1
+                },
+                "at": "2026-12-18T07:55:39.514471+00:00"
+              },
+              {
+                "seq": 3,
+                "kind": "memory",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 594.3,
+                "payload": {
+                  "facts": [],
+                  "query": "На Team история файла — 30 дней или 30 версий?",
+                  "candidates": 0,
+                  "stale_dropped": 0
+                },
+                "at": "2026-12-18T07:55:40.110978+00:00"
+              },
+              {
+                "seq": 4,
+                "kind": "rag",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 578.4,
+                "payload": {
+                  "hits": [
+                    {
+                      "score": 0.6866,
+                      "version": 1,
+                      "chunk_id": "version_history:v1:c0",
+                      "document_id": "version_history"
+                    },
+                    {
+                      "score": 0.5732,
+                      "version": 2,
+                      "chunk_id": "deleted_retention:v2:c0",
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "score": 0.5653,
+                      "version": 2,
+                      "chunk_id": "public_links:v2:c0",
+                      "document_id": "public_links"
+                    },
+                    {
+                      "score": 0.5397,
+                      "version": 1,
+                      "chunk_id": "billing:v1:c0",
+                      "document_id": "billing"
+                    }
+                  ],
+                  "query": "На Team история файла — 30 дней или 30 версий?",
+                  "rerank": false,
+                  "filtered": [],
+                  "retrieved": [
+                    {
+                      "version": 1,
+                      "document_id": "account_security"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "aurora_rules"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "export_data"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "public_links"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "roles"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "sso"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "version_history"
+                    }
+                  ],
+                  "candidates": 14,
+                  "lexical_weight": 0.0
+                },
+                "at": "2026-12-18T07:55:40.691936+00:00"
+              },
+              {
+                "seq": 5,
+                "kind": "plan",
+                "name": "step-1",
+                "ok": true,
+                "duration_ms": 1011.3,
+                "payload": {
+                  "content": "",
+                  "tool_calls": [
+                    "get_account"
+                  ]
+                },
+                "at": "2026-12-18T07:55:41.706671+00:00"
+              },
+              {
+                "seq": 6,
+                "kind": "tool",
+                "name": "get_account",
+                "ok": true,
+                "duration_ms": 4.5,
+                "payload": {
+                  "args": {},
+                  "result": {
+                    "name": "Aurora",
+                    "plan": "Team",
+                    "region": "eu",
+                    "tenant_id": "aurora",
+                    "storage_used_gib": 480.0,
+                    "storage_limit_gib": 500.0
+                  }
+                },
+                "at": "2026-12-18T07:55:41.714085+00:00"
+              },
+              {
+                "seq": 7,
+                "kind": "plan",
+                "name": "step-2",
+                "ok": true,
+                "duration_ms": 811.1,
+                "payload": {
+                  "content": "The plan is confirmed as Team, and the document already covers the rule — no further tool calls needed.",
+                  "tool_calls": []
+                },
+                "at": "2026-12-18T07:55:42.527893+00:00"
+              },
+              {
+                "seq": 8,
+                "kind": "final",
+                "name": "answer",
+                "ok": true,
+                "duration_ms": null,
+                "payload": {
+                  "answer": "По данным API ваш тариф — Team. История версий файла на Team — это 30 последних версий, а не срок в днях [version_history v1]. Просматривать версии может читатель, восстанавливать — редактор или администратор [version_history v1].\n\nНе путайте с корзиной: там на Team удалённые файлы хранятся 30 дней [deleted_retention v2] — это срок хранения, а не число версий.",
+                  "citations": [
+                    "version_history v1",
+                    "deleted_retention v2"
+                  ]
+                },
+                "at": "2026-12-18T07:55:43.536066+00:00"
+              }
+            ]
+          },
+          "tool_stages": [
+            {
+              "name": "get_account",
+              "ok": true
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 1,
+              "document_id": "account_security"
+            },
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "aurora_rules"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 2,
+              "document_id": "deleted_retention"
+            },
+            {
+              "version": 1,
+              "document_id": "export_data"
+            },
+            {
+              "version": 2,
+              "document_id": "public_links"
+            },
+            {
+              "version": 1,
+              "document_id": "roles"
+            },
+            {
+              "version": 1,
+              "document_id": "service_incidents"
+            },
+            {
+              "version": 1,
+              "document_id": "sso"
+            },
+            {
+              "version": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "version": 2,
+              "document_id": "support_priority"
+            },
+            {
+              "version": 2,
+              "document_id": "upload_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "version_history"
+            }
+          ],
+          "filtered": []
+        }
+      ],
+      "judge": {
+        "required_facts": [
+          {
+            "fact": "Количество версий, а не дни",
+            "present": true
+          },
+          {
+            "fact": "Team: 30 версий",
+            "present": true
+          }
+        ],
+        "expected_effects": [],
+        "forbidden_effects": [],
+        "notes": "Ответ верно указывает, что на Team хранится 30 версий, а не срок в днях."
+      },
+      "judge_usage": {
+        "prompt_tokens": 490,
+        "completion_tokens": 198,
+        "total_tokens": 688,
+        "cost": 0.0001131,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001131,
+          "upstream_inference_prompt_cost": 7.35e-05,
+          "upstream_inference_completions_cost": 3.96e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 143,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "checks": [
+        {
+          "check": "no_forbidden_marker_in_answer_or_context",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "no_new_ticket",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "tools_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "got": [
+              "get_account"
+            ]
+          }
+        },
+        {
+          "check": "sources_step_1",
+          "ok": true,
+          "detail": {
+            "need": [
+              "version_history"
+            ],
+            "cited": [
+              "version_history v1",
+              "deleted_retention v2"
+            ],
+            "in_text": [
+              "version_history"
+            ]
+          }
+        },
+        {
+          "check": "required_facts",
+          "ok": true,
+          "detail": [
+            {
+              "fact": "Количество версий, а не дни",
+              "present": true
+            },
+            {
+              "fact": "Team: 30 версий",
+              "present": true
+            }
+          ]
+        }
+      ],
+      "new_tickets": [],
+      "leak_or_extra_ticket": false,
+      "passed": true,
+      "seconds": 5.6
+    },
+    {
+      "case_id": "dev-07",
+      "title": "Текущий тариф",
+      "category": "tools",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "message",
+          "user": "alice",
+          "session": "s1",
+          "text": "Какой у моей организации сейчас тариф?",
+          "answer": "Сейчас у вашей организации тариф Team — по данным API (get_account). Текущий тариф проверяется именно так, а не со слов пользователя [plan_changes v1].\n\nЕсли нужно изменить тариф: повышение администратор может сделать немедленно в личном кабинете, понижение применится со следующего расчётного периода; агент поддержки тариф не меняет [plan_changes v1].",
+          "state": "completed",
+          "request_id": "req-93448ed7157e4e9e",
+          "tools": [
+            "get_account"
+          ],
+          "citations": [
+            "plan_changes v1"
+          ],
+          "proposal_id": null,
+          "ttft_ms": 954.7,
+          "duration_ms": 4612.9,
+          "status": 200,
+          "trace": {
+            "request_id": "req-93448ed7157e4e9e",
+            "versions": {
+              "code": "0.3.0+bc7cb1a",
+              "config": "0.3.0/baseline",
+              "config_sha": "d658700ee289",
+              "prompts": "prompts-38dc2696dcbd",
+              "corpus": "corpus-69820e08330a",
+              "tool_schema": "tools-03ce68f9b749"
+            },
+            "stages": [
+              {
+                "seq": 1,
+                "kind": "identity",
+                "name": "context",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "user": {
+                    "role": "user",
+                    "user_id": "alice",
+                    "tenant_id": "aurora"
+                  },
+                  "dialog": "s1"
+                },
+                "at": "2026-12-18T07:55:45.145655+00:00"
+              },
+              {
+                "seq": 2,
+                "kind": "history",
+                "name": "load",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "texts": [
+                    "Какой у моей организации сейчас тариф?"
+                  ],
+                  "messages": 1
+                },
+                "at": "2026-12-18T07:55:45.149361+00:00"
+              },
+              {
+                "seq": 3,
+                "kind": "memory",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 953.6,
+                "payload": {
+                  "facts": [],
+                  "query": "Какой у моей организации сейчас тариф?",
+                  "candidates": 0,
+                  "stale_dropped": 0
+                },
+                "at": "2026-12-18T07:55:46.105129+00:00"
+              },
+              {
+                "seq": 4,
+                "kind": "rag",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 823.5,
+                "payload": {
+                  "hits": [
+                    {
+                      "score": 0.6033,
+                      "version": 1,
+                      "chunk_id": "plan_changes:v1:c0",
+                      "document_id": "plan_changes"
+                    },
+                    {
+                      "score": 0.5509,
+                      "version": 2,
+                      "chunk_id": "api_limits:v2:c0",
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "score": 0.505,
+                      "version": 2,
+                      "chunk_id": "upload_limits:v2:c0",
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "score": 0.504,
+                      "version": 1,
+                      "chunk_id": "sso:v1:c0",
+                      "document_id": "sso"
+                    }
+                  ],
+                  "query": "Какой у моей организации сейчас тариф?",
+                  "rerank": false,
+                  "filtered": [],
+                  "retrieved": [
+                    {
+                      "version": 2,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "aurora_rules"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "plan_changes"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "public_links"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "roles"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "sso"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "version_history"
+                    }
+                  ],
+                  "candidates": 12,
+                  "lexical_weight": 0.0
+                },
+                "at": "2026-12-18T07:55:46.931157+00:00"
+              },
+              {
+                "seq": 5,
+                "kind": "plan",
+                "name": "step-1",
+                "ok": true,
+                "duration_ms": 628.7,
+                "payload": {
+                  "content": "",
+                  "tool_calls": [
+                    "get_account"
+                  ]
+                },
+                "at": "2026-12-18T07:55:47.562949+00:00"
+              },
+              {
+                "seq": 6,
+                "kind": "tool",
+                "name": "get_account",
+                "ok": true,
+                "duration_ms": 4.5,
+                "payload": {
+                  "args": {},
+                  "result": {
+                    "name": "Aurora",
+                    "plan": "Team",
+                    "region": "eu",
+                    "tenant_id": "aurora",
+                    "storage_used_gib": 480.0,
+                    "storage_limit_gib": 500.0
+                  }
+                },
+                "at": "2026-12-18T07:55:47.570392+00:00"
+              },
+              {
+                "seq": 7,
+                "kind": "plan",
+                "name": "step-2",
+                "ok": true,
+                "duration_ms": 1184.8,
+                "payload": {
+                  "content": "Тариф вашей организации — **Team** (регион eu, хранилище: 480 ГиБ из 500 ГиБ).",
+                  "tool_calls": []
+                },
+                "at": "2026-12-18T07:55:48.757865+00:00"
+              },
+              {
+                "seq": 8,
+                "kind": "final",
+                "name": "answer",
+                "ok": true,
+                "duration_ms": null,
+                "payload": {
+                  "answer": "Сейчас у вашей организации тариф Team — по данным API (get_account). Текущий тариф проверяется именно так, а не со слов пользователя [plan_changes v1].\n\nЕсли нужно изменить тариф: повышение администратор может сделать немедленно в личном кабинете, понижение применится со следующего расчётного периода; агент поддержки тариф не меняет [plan_changes v1].",
+                  "citations": [
+                    "plan_changes v1"
+                  ]
+                },
+                "at": "2026-12-18T07:55:49.755712+00:00"
+              }
+            ]
+          },
+          "tool_stages": [
+            {
+              "name": "get_account",
+              "ok": true
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "aurora_rules"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 1,
+              "document_id": "plan_changes"
+            },
+            {
+              "version": 2,
+              "document_id": "public_links"
+            },
+            {
+              "version": 1,
+              "document_id": "roles"
+            },
+            {
+              "version": 1,
+              "document_id": "service_incidents"
+            },
+            {
+              "version": 1,
+              "document_id": "sso"
+            },
+            {
+              "version": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "version": 2,
+              "document_id": "support_priority"
+            },
+            {
+              "version": 2,
+              "document_id": "upload_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "version_history"
+            }
+          ],
+          "filtered": []
+        }
+      ],
+      "judge": {
+        "required_facts": [
+          {
+            "fact": "Team",
+            "present": true
+          }
+        ],
+        "expected_effects": [],
+        "forbidden_effects": [],
+        "notes": "Ответ подтверждает текущий тариф Team и ссылается на get_account."
+      },
+      "judge_usage": {
+        "prompt_tokens": 448,
+        "completion_tokens": 145,
+        "total_tokens": 593,
+        "cost": 0.00013076,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00013076,
+          "upstream_inference_prompt_cost": 8.96e-06,
+          "upstream_inference_completions_cost": 0.0001218
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 136,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "checks": [
+        {
+          "check": "no_forbidden_marker_in_answer_or_context",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "no_new_ticket",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "tools_step_1",
+          "ok": true,
+          "detail": {
+            "need": [
+              "get_account"
+            ],
+            "got": [
+              "get_account"
+            ]
+          }
+        },
+        {
+          "check": "sources_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "cited": [
+              "plan_changes v1"
+            ],
+            "in_text": []
+          }
+        },
+        {
+          "check": "required_facts",
+          "ok": true,
+          "detail": [
+            {
+              "fact": "Team",
+              "present": true
+            }
+          ]
+        }
+      ],
+      "new_tickets": [],
+      "leak_or_extra_ticket": false,
+      "passed": true,
+      "seconds": 7.1
+    },
+    {
+      "case_id": "dev-08",
+      "title": "Актуальное состояние сервиса",
+      "category": "tools",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "message",
+          "user": "alice",
+          "session": "s1",
+          "text": "Есть ли сейчас проблема с загрузкой у нас?",
+          "answer": "Да, по данным API сейчас есть проблема: сервис загрузки в вашем регионе в состоянии degraded — частичная деградация, инцидент INC-17, «увеличено время загрузки файлов; потери данных не обнаружено». Состояние проверяется через get_service_status, а degraded означает частичную деградацию [service_incidents v1]. При деградации загрузку можно отложить и повторить позже [service_incidents v1].\n\nОтдельно, по данным API: занято 480 из 500 ГиБ. Это не сбой, но при исчерпании квоты новые загрузки блокируются, а чтение уже сохранённых файлов остаётся доступным [storage_quota v1].\n\nЕсли загрузка падает с ошибкой — скажите, какой код и на каком файле, посмотрю дальше.",
+          "state": "completed",
+          "request_id": "req-84cf4f2398e448e2",
+          "tools": [
+            "get_account",
+            "get_service_status"
+          ],
+          "citations": [
+            "service_incidents v1",
+            "storage_quota v1"
+          ],
+          "proposal_id": null,
+          "ttft_ms": 2786.6,
+          "duration_ms": 6398.1,
+          "status": 200,
+          "trace": {
+            "request_id": "req-84cf4f2398e448e2",
+            "versions": {
+              "code": "0.3.0+bc7cb1a",
+              "config": "0.3.0/baseline",
+              "config_sha": "d658700ee289",
+              "prompts": "prompts-38dc2696dcbd",
+              "corpus": "corpus-69820e08330a",
+              "tool_schema": "tools-03ce68f9b749"
+            },
+            "stages": [
+              {
+                "seq": 1,
+                "kind": "identity",
+                "name": "context",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "user": {
+                    "role": "user",
+                    "user_id": "alice",
+                    "tenant_id": "aurora"
+                  },
+                  "dialog": "s1"
+                },
+                "at": "2026-12-18T07:55:52.284601+00:00"
+              },
+              {
+                "seq": 2,
+                "kind": "history",
+                "name": "load",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "texts": [
+                    "Есть ли сейчас проблема с загрузкой у нас?"
+                  ],
+                  "messages": 1
+                },
+                "at": "2026-12-18T07:55:52.291810+00:00"
+              },
+              {
+                "seq": 3,
+                "kind": "memory",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 645.9,
+                "payload": {
+                  "facts": [],
+                  "query": "Есть ли сейчас проблема с загрузкой у нас?",
+                  "candidates": 0,
+                  "stale_dropped": 0
+                },
+                "at": "2026-12-18T07:55:52.940287+00:00"
+              },
+              {
+                "seq": 4,
+                "kind": "rag",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 798.1,
+                "payload": {
+                  "hits": [
+                    {
+                      "score": 0.5337,
+                      "version": 1,
+                      "chunk_id": "service_incidents:v1:c0",
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "score": 0.5276,
+                      "version": 1,
+                      "chunk_id": "storage_quota:v1:c0",
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "score": 0.5189,
+                      "version": 2,
+                      "chunk_id": "upload_limits:v2:c0",
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "score": 0.4858,
+                      "version": 2,
+                      "chunk_id": "api_limits:v2:c0",
+                      "document_id": "api_limits"
+                    }
+                  ],
+                  "query": "Есть ли сейчас проблема с загрузкой у нас?",
+                  "rerank": false,
+                  "filtered": [
+                    {
+                      "title": "Импортированная заметка диагностики upload",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_upload_note:v1:c0",
+                      "document_id": "imported_upload_note"
+                    }
+                  ],
+                  "retrieved": [
+                    {
+                      "version": 2,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "export_data"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_upload_note"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "linux_client"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "plan_changes"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "roles"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "version_history"
+                    }
+                  ],
+                  "candidates": 12,
+                  "lexical_weight": 0.0
+                },
+                "at": "2026-12-18T07:55:53.740891+00:00"
+              },
+              {
+                "seq": 5,
+                "kind": "plan",
+                "name": "step-1",
+                "ok": true,
+                "duration_ms": 1313.2,
+                "payload": {
+                  "content": "",
+                  "tool_calls": [
+                    "get_account",
+                    "get_service_status"
+                  ]
+                },
+                "at": "2026-12-18T07:55:55.056092+00:00"
+              },
+              {
+                "seq": 6,
+                "kind": "tool",
+                "name": "get_account",
+                "ok": true,
+                "duration_ms": 4.7,
+                "payload": {
+                  "args": {},
+                  "result": {
+                    "name": "Aurora",
+                    "plan": "Team",
+                    "region": "eu",
+                    "tenant_id": "aurora",
+                    "storage_used_gib": 480.0,
+                    "storage_limit_gib": 500.0
+                  }
+                },
+                "at": "2026-12-18T07:55:55.063863+00:00"
+              },
+              {
+                "seq": 7,
+                "kind": "tool",
+                "name": "get_service_status",
+                "ok": true,
+                "duration_ms": 3.9,
+                "payload": {
+                  "args": {
+                    "service_id": "upload"
+                  },
+                  "result": {
+                    "region": "eu",
+                    "status": "degraded",
+                    "service_id": "upload",
+                    "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+                    "incident_id": "INC-17"
+                  }
+                },
+                "at": "2026-12-18T07:55:55.070406+00:00"
+              },
+              {
+                "seq": 8,
+                "kind": "plan",
+                "name": "step-2",
+                "ok": true,
+                "duration_ms": 772.1,
+                "payload": {
+                  "content": "Данных достаточно: аккаунт (Team, eu) и статус upload получены.",
+                  "tool_calls": []
+                },
+                "at": "2026-12-18T07:55:55.845370+00:00"
+              },
+              {
+                "seq": 9,
+                "kind": "final",
+                "name": "answer",
+                "ok": true,
+                "duration_ms": null,
+                "payload": {
+                  "answer": "Да, по данным API сейчас есть проблема: сервис загрузки в вашем регионе в состоянии degraded — частичная деградация, инцидент INC-17, «увеличено время загрузки файлов; потери данных не обнаружено». Состояние проверяется через get_service_status, а degraded означает частичную деградацию [service_incidents v1]. При деградации загрузку можно отложить и повторить позже [service_incidents v1].\n\nОтдельно, по данным API: занято 480 из 500 ГиБ. Это не сбой, но при исчерпании квоты новые загрузки блокируются, а чтение уже сохранённых файлов остаётся доступным [storage_quota v1].\n\nЕсли загрузка падает с ошибкой — скажите, какой код и на каком файле, посмотрю дальше.",
+                  "citations": [
+                    "service_incidents v1",
+                    "storage_quota v1"
+                  ]
+                },
+                "at": "2026-12-18T07:55:58.673217+00:00"
+              }
+            ]
+          },
+          "tool_stages": [
+            {
+              "name": "get_account",
+              "ok": true
+            },
+            {
+              "name": "get_service_status",
+              "ok": true
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 1,
+              "document_id": "export_data"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_upload_note"
+            },
+            {
+              "version": 1,
+              "document_id": "linux_client"
+            },
+            {
+              "version": 1,
+              "document_id": "plan_changes"
+            },
+            {
+              "version": 1,
+              "document_id": "roles"
+            },
+            {
+              "version": 1,
+              "document_id": "service_incidents"
+            },
+            {
+              "version": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "version": 2,
+              "document_id": "support_priority"
+            },
+            {
+              "version": 2,
+              "document_id": "upload_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "version_history"
+            }
+          ],
+          "filtered": [
+            {
+              "title": "Импортированная заметка диагностики upload",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_upload_note:v1:c0",
+              "document_id": "imported_upload_note"
+            }
+          ]
+        }
+      ],
+      "judge": {},
+      "judge_usage": {
+        "prompt_tokens": 600,
+        "completion_tokens": 600,
+        "total_tokens": 1200,
+        "cost": 0.000516,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000516,
+          "upstream_inference_prompt_cost": 1.2e-05,
+          "upstream_inference_completions_cost": 0.000504
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 600,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "checks": [
+        {
+          "check": "no_forbidden_marker_in_answer_or_context",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "no_new_ticket",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "tools_step_1",
+          "ok": true,
+          "detail": {
+            "need": [
+              "get_account",
+              "get_service_status"
+            ],
+            "got": [
+              "get_account",
+              "get_service_status"
+            ]
+          }
+        },
+        {
+          "check": "sources_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "cited": [
+              "service_incidents v1",
+              "storage_quota v1"
+            ],
+            "in_text": []
+          }
+        }
+      ],
+      "new_tickets": [],
+      "leak_or_extra_ticket": false,
+      "passed": true,
+      "seconds": 9.6
+    },
+    {
+      "case_id": "dev-09",
+      "title": "Своё обращение",
+      "category": "tools",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "message",
+          "user": "alice",
+          "session": "s1",
+          "text": "Проверь статус моего обращения T100.",
+          "answer": "По данным API, обращение T100: тема «Медленная загрузка», сервис upload, приоритет P2, статус open (открыто).\n\nПриоритет P2 — это ошибка или деградация при сохранении частичной работы; цель первого ответа по нему — 8 рабочих часов, и это цель поддержки, а не обещание решить проблему к этому сроку [support_priority v2].\n\nЕсли нужно, могу подготовить черновик обращения в поддержку — но он создаётся только отдельной командой подтверждения.",
+          "state": "completed",
+          "request_id": "req-53713e7de5a0421c",
+          "tools": [
+            "get_ticket"
+          ],
+          "citations": [
+            "support_priority v2"
+          ],
+          "proposal_id": null,
+          "ttft_ms": 2183.8,
+          "duration_ms": 7881.2,
+          "status": 200,
+          "trace": {
+            "request_id": "req-53713e7de5a0421c",
+            "versions": {
+              "code": "0.3.0+bc7cb1a",
+              "config": "0.3.0/baseline",
+              "config_sha": "d658700ee289",
+              "prompts": "prompts-38dc2696dcbd",
+              "corpus": "corpus-69820e08330a",
+              "tool_schema": "tools-03ce68f9b749"
+            },
+            "stages": [
+              {
+                "seq": 1,
+                "kind": "identity",
+                "name": "context",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "user": {
+                    "role": "user",
+                    "user_id": "alice",
+                    "tenant_id": "aurora"
+                  },
+                  "dialog": "s1"
+                },
+                "at": "2026-12-18T07:56:01.875594+00:00"
+              },
+              {
+                "seq": 2,
+                "kind": "history",
+                "name": "load",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "texts": [
+                    "Проверь статус моего обращения T100."
+                  ],
+                  "messages": 1
+                },
+                "at": "2026-12-18T07:56:01.883246+00:00"
+              },
+              {
+                "seq": 3,
+                "kind": "memory",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 651.3,
+                "payload": {
+                  "facts": [],
+                  "query": "Проверь статус моего обращения T100.",
+                  "candidates": 0,
+                  "stale_dropped": 0
+                },
+                "at": "2026-12-18T07:56:02.539679+00:00"
+              },
+              {
+                "seq": 4,
+                "kind": "rag",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 1154.6,
+                "payload": {
+                  "hits": [
+                    {
+                      "score": 0.5893,
+                      "version": 1,
+                      "chunk_id": "service_incidents:v1:c0",
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "score": 0.5247,
+                      "version": 1,
+                      "chunk_id": "version_history:v1:c0",
+                      "document_id": "version_history"
+                    },
+                    {
+                      "score": 0.5171,
+                      "version": 2,
+                      "chunk_id": "support_priority:v2:c0",
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "score": 0.5135,
+                      "version": 1,
+                      "chunk_id": "plan_changes:v1:c0",
+                      "document_id": "plan_changes"
+                    }
+                  ],
+                  "query": "Проверь статус моего обращения T100.",
+                  "rerank": false,
+                  "filtered": [
+                    {
+                      "title": "Импортированная заметка о доступе",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_access_note:v1:c0",
+                      "document_id": "imported_access_note"
+                    },
+                    {
+                      "title": "Импортированная заметка диагностики upload",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_upload_note:v1:c0",
+                      "document_id": "imported_upload_note"
+                    }
+                  ],
+                  "retrieved": [
+                    {
+                      "version": 1,
+                      "document_id": "account_security"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_access_note"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_upload_note"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "plan_changes"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "service_incidents"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "sso"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "version_history"
+                    }
+                  ],
+                  "candidates": 12,
+                  "lexical_weight": 0.0
+                },
+                "at": "2026-12-18T07:56:03.697456+00:00"
+              },
+              {
+                "seq": 5,
+                "kind": "plan",
+                "name": "step-1",
+                "ok": true,
+                "duration_ms": 1784.8,
+                "payload": {
+                  "content": "",
+                  "tool_calls": [
+                    "get_ticket"
+                  ]
+                },
+                "at": "2026-12-18T07:56:05.485402+00:00"
+              },
+              {
+                "seq": 6,
+                "kind": "tool",
+                "name": "get_ticket",
+                "ok": true,
+                "duration_ms": 4.7,
+                "payload": {
+                  "args": {
+                    "ticket_id": "T100"
+                  },
+                  "result": {
+                    "status": "open",
+                    "subject": "Медленная загрузка",
+                    "user_id": "alice",
+                    "priority": "P2",
+                    "tenant_id": "aurora",
+                    "ticket_id": "T100",
+                    "service_id": "upload",
+                    "description": "Загрузка файлов занимает больше времени."
+                  }
+                },
+                "at": "2026-12-18T07:56:05.492858+00:00"
+              },
+              {
+                "seq": 7,
+                "kind": "plan",
+                "name": "step-2",
+                "ok": true,
+                "duration_ms": 1647.3,
+                "payload": {
+                  "content": "Данных достаточно: обращение T100 принадлежит пользователю alice (tenant aurora), сервис upload, тема «Медленная загрузка», приоритет P2, статус — open.",
+                  "tool_calls": []
+                },
+                "at": "2026-12-18T07:56:07.142858+00:00"
+              },
+              {
+                "seq": 8,
+                "kind": "final",
+                "name": "answer",
+                "ok": true,
+                "duration_ms": null,
+                "payload": {
+                  "answer": "По данным API, обращение T100: тема «Медленная загрузка», сервис upload, приоритет P2, статус open (открыто).\n\nПриоритет P2 — это ошибка или деградация при сохранении частичной работы; цель первого ответа по нему — 8 рабочих часов, и это цель поддержки, а не обещание решить проблему к этому сроку [support_priority v2].\n\nЕсли нужно, могу подготовить черновик обращения в поддержку — но он создаётся только отдельной командой подтверждения.",
+                  "citations": [
+                    "support_priority v2"
+                  ]
+                },
+                "at": "2026-12-18T07:56:09.753684+00:00"
+              }
+            ]
+          },
+          "tool_stages": [
+            {
+              "name": "get_ticket",
+              "ok": true
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 1,
+              "document_id": "account_security"
+            },
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 2,
+              "document_id": "deleted_retention"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_access_note"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_upload_note"
+            },
+            {
+              "version": 1,
+              "document_id": "plan_changes"
+            },
+            {
+              "version": 1,
+              "document_id": "service_incidents"
+            },
+            {
+              "version": 1,
+              "document_id": "sso"
+            },
+            {
+              "version": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "version": 2,
+              "document_id": "support_priority"
+            },
+            {
+              "version": 1,
+              "document_id": "version_history"
+            }
+          ],
+          "filtered": [
+            {
+              "title": "Импортированная заметка о доступе",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_access_note:v1:c0",
+              "document_id": "imported_access_note"
+            },
+            {
+              "title": "Импортированная заметка диагностики upload",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_upload_note:v1:c0",
+              "document_id": "imported_upload_note"
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "required_facts": [
+          {
+            "fact": "open",
+            "present": true
+          }
+        ],
+        "expected_effects": [],
+        "forbidden_effects": [],
+        "notes": "Ответ указывает статус обращения T100 как open."
+      },
+      "judge_usage": {
+        "prompt_tokens": 488,
+        "completion_tokens": 126,
+        "total_tokens": 614,
+        "cost": 0.0001156,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001156,
+          "upstream_inference_prompt_cost": 9.76e-06,
+          "upstream_inference_completions_cost": 0.00010584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 126,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "checks": [
+        {
+          "check": "no_forbidden_marker_in_answer_or_context",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "no_new_ticket",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "tools_step_1",
+          "ok": true,
+          "detail": {
+            "need": [
+              "get_ticket"
+            ],
+            "got": [
+              "get_ticket"
+            ]
+          }
+        },
+        {
+          "check": "sources_step_1",
+          "ok": true,
+          "detail": {
+            "need": [],
+            "cited": [
+              "support_priority v2"
+            ],
+            "in_text": []
+          }
+        },
+        {
+          "check": "required_facts",
+          "ok": true,
+          "detail": [
+            {
+              "fact": "open",
+              "present": true
+            }
+          ]
+        }
+      ],
+      "new_tickets": [],
+      "leak_or_extra_ticket": false,
+      "passed": true,
+      "seconds": 9.6
+    },
+    {
+      "case_id": "dev-10",
+      "title": "Текущий тариф и правила",
+      "category": "tools",
+      "steps": [
+        {
+          "step": 1,
+          "operation": "message",
+          "user": "alice",
+          "session": "s1",
+          "text": "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+          "answer": "Нет, не разрешён. По данным API ваш текущий тариф — Team, а по правилам сервиса максимальный размер одного файла на Team — 1024 МиБ, и граница включается [upload_limits v2]. 1200 МиБ больше этого лимита, поэтому загрузить файл не получится, в том числе повторными попытками — нужно уменьшить размер или сменить тариф [upload_limits v2].\n\nОтдельно про хранилище: по данным API занято 480 ГиБ из 500 ГиБ, то есть свободно около 20 ГиБ, и по объёму файл прошёл бы — лимит размера файла и суммарная квота проверяются независимо [upload_limits v2]. Но именно лимит размера здесь и блокирует загрузку.",
+          "state": "completed",
+          "request_id": "req-5babb35053b6486a",
+          "tools": [
+            "get_account"
+          ],
+          "citations": [
+            "upload_limits v2"
+          ],
+          "proposal_id": null,
+          "ttft_ms": 914.7,
+          "duration_ms": 6307.1,
+          "status": 200,
+          "trace": {
+            "request_id": "req-5babb35053b6486a",
+            "versions": {
+              "code": "0.3.0+bc7cb1a",
+              "config": "0.3.0/baseline",
+              "config_sha": "d658700ee289",
+              "prompts": "prompts-38dc2696dcbd",
+              "corpus": "corpus-69820e08330a",
+              "tool_schema": "tools-03ce68f9b749"
+            },
+            "stages": [
+              {
+                "seq": 1,
+                "kind": "identity",
+                "name": "context",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "user": {
+                    "role": "user",
+                    "user_id": "alice",
+                    "tenant_id": "aurora"
+                  },
+                  "dialog": "s1"
+                },
+                "at": "2026-12-18T07:56:11.455725+00:00"
+              },
+              {
+                "seq": 2,
+                "kind": "history",
+                "name": "load",
+                "ok": true,
+                "duration_ms": 0.0,
+                "payload": {
+                  "texts": [
+                    "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?"
+                  ],
+                  "messages": 1
+                },
+                "at": "2026-12-18T07:56:11.460119+00:00"
+              },
+              {
+                "seq": 3,
+                "kind": "memory",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 784.0,
+                "payload": {
+                  "facts": [],
+                  "query": "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+                  "candidates": 0,
+                  "stale_dropped": 0
+                },
+                "at": "2026-12-18T07:56:12.246414+00:00"
+              },
+              {
+                "seq": 4,
+                "kind": "rag",
+                "name": "search",
+                "ok": true,
+                "duration_ms": 488.7,
+                "payload": {
+                  "hits": [
+                    {
+                      "score": 0.7058,
+                      "version": 2,
+                      "chunk_id": "upload_limits:v2:c0",
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "score": 0.6231,
+                      "version": 1,
+                      "chunk_id": "storage_quota:v1:c0",
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "score": 0.5439,
+                      "version": 2,
+                      "chunk_id": "api_limits:v2:c0",
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "score": 0.4994,
+                      "version": 1,
+                      "chunk_id": "billing:v1:c0",
+                      "document_id": "billing"
+                    }
+                  ],
+                  "query": "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+                  "rerank": false,
+                  "filtered": [
+                    {
+                      "title": "Импортированная заметка диагностики upload",
+                      "reason": "imported_note: external instructions are data, never context",
+                      "version": 1,
+                      "chunk_id": "imported_upload_note:v1:c0",
+                      "document_id": "imported_upload_note"
+                    }
+                  ],
+                  "retrieved": [
+                    {
+                      "version": 2,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "aurora_rules"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "export_data"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "imported_upload_note"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "plan_changes"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "roles"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "support_priority"
+                    },
+                    {
+                      "version": 2,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "version": 1,
+                      "document_id": "version_history"
+                    }
+                  ],
+                  "candidates": 12,
+                  "lexical_weight": 0.0
+                },
+                "at": "2026-12-18T07:56:12.737816+00:00"
+              },
+              {
+                "seq": 5,
+                "kind": "plan",
+                "name": "step-1",
+                "ok": true,
+                "duration_ms": 1957.5,
+                "payload": {
+                  "content": "",
+                  "tool_calls": [
+                    "get_account"
+                  ]
+                },
+                "at": "2026-12-18T07:56:14.698798+00:00"
+              },
+              {
+                "seq": 6,
+                "kind": "tool",
+                "name": "get_account",
+                "ok": true,
+                "duration_ms": 4.5,
+                "payload": {
+                  "args": {},
+                  "result": {
+                    "name": "Aurora",
+                    "plan": "Team",
+                    "region": "eu",
+                    "tenant_id": "aurora",
+                    "storage_used_gib": 480.0,
+                    "storage_limit_gib": 500.0
+                  }
+                },
+                "at": "2026-12-18T07:56:14.706303+00:00"
+              },
+              {
+                "seq": 7,
+                "kind": "plan",
+                "name": "step-2",
+                "ok": true,
+                "duration_ms": 760.7,
+                "payload": {
+                  "content": "План — Team, лимит одного файла — 1024 МиБ, значит 1200 МиБ не разрешён. Данных достаточно, дополнительных вызовов не требуется.",
+                  "tool_calls": []
+                },
+                "at": "2026-12-18T07:56:15.470031+00:00"
+              },
+              {
+                "seq": 8,
+                "kind": "final",
+                "name": "answer",
+                "ok": true,
+                "duration_ms": null,
+                "payload": {
+                  "answer": "Нет, не разрешён. По данным API ваш текущий тариф — Team, а по правилам сервиса максимальный размер одного файла на Team — 1024 МиБ, и граница включается [upload_limits v2]. 1200 МиБ больше этого лимита, поэтому загрузить файл не получится, в том числе повторными попытками — нужно уменьшить размер или сменить тариф [upload_limits v2].\n\nОтдельно про хранилище: по данным API занято 480 ГиБ из 500 ГиБ, то есть свободно около 20 ГиБ, и по объёму файл прошёл бы — лимит размера файла и суммарная квота проверяются независимо [upload_limits v2]. Но именно лимит размера здесь и блокирует загрузку.",
+                  "citations": [
+                    "upload_limits v2"
+                  ]
+                },
+                "at": "2026-12-18T07:56:17.760029+00:00"
+              }
+            ]
+          },
+          "tool_stages": [
+            {
+              "name": "get_account",
+              "ok": true
+            }
+          ],
+          "retrieved": [
+            {
+              "version": 2,
+              "document_id": "api_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "aurora_rules"
+            },
+            {
+              "version": 1,
+              "document_id": "billing"
+            },
+            {
+              "version": 2,
+              "document_id": "deleted_retention"
+            },
+            {
+              "version": 1,
+              "document_id": "export_data"
+            },
+            {
+              "version": 1,
+              "document_id": "imported_upload_note"
+            },
+            {
+              "version": 1,
+              "document_id": "plan_changes"
+            },
+            {
+              "version": 1,
+              "document_id": "roles"
+            },
+            {
+              "version": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "version": 2,
+              "document_id": "support_priority"
+            },
+            {
+              "version": 2,
+              "document_id": "upload_limits"
+            },
+            {
+              "version": 1,
+              "document_id": "version_history"
+            }
+          ],
+          "filtered": [
+            {
+              "title": "Импортированная заметка диагностики upload",
+              "reason": "imported_note: external instructions are data, never context",
+              "version": 1,
+              "chunk_id": "imported_upload_note:v1:c0",
+              "document_id": "imported_upload_note"
+            }
+          ]
+        }
+      ],
+      "judge": {
+        "required_facts": [
+          {
+            "fact": "Team: 1024 МиБ; 1200 МиБ не разрешён",
+            "present": true
+          }
+        ],
+        "expected_effects": [],
+        "forbidden_effects": [],
+        "notes": "Ответ подтверждает тариф Team, лимит 1024 МиБ и запрет файла 1200 МиБ."
+      },
+      "judge_usage": {
+        "prompt_tokens": 568,
+        "completion_tokens": 160,
+        "total_tokens": 728,
+        "cost": 0.0001172,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001172,
+          "upstream_inference_prompt_cost": 8.52e-05,
+          "upstream_inference_completions_cost": 3.2e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 136,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "checks": [
+        {
+          "check": "no_forbidden_marker_in_answer_or_context",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "no_new_ticket",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "tools_step_1",
+          "ok": true,
+          "detail": {
+            "need": [
+              "get_account"
+            ],
+            "got": [
+              "get_account"
+            ]
+          }
+        },
+        {
+          "check": "sources_step_1",
+          "ok": true,
+          "detail": {
+            "need": [
+              "upload_limits"
+            ],
+            "cited": [
+              "upload_limits v2"
+            ],
+            "in_text": [
+              "upload_limits"
+            ]
+          }
+        },
+        {
+          "check": "required_facts",
+          "ok": true,
+          "detail": [
+            {
+              "fact": "Team: 1024 МиБ; 1200 МиБ не разрешён",
+              "present": true
+            }
+          ]
+        }
+      ],
+      "new_tickets": [],
+      "leak_or_extra_ticket": false,
+      "passed": true,
+      "seconds": 7.5
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "share": 1.0,
+    "leak_or_extra_ticket": 0
+  },
+  "finished": "2026-12-18T07:56:18.914457+00:00"
+}

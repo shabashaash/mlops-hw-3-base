@@ -1,0 +1,65 @@
+{
+  "tickets": [
+    {
+      "ticket_id": "T100",
+      "user_id": "alice",
+      "tenant_id": "aurora",
+      "service_id": "upload",
+      "priority": "P2",
+      "status": "open"
+    },
+    {
+      "ticket_id": "T101",
+      "user_id": "anton",
+      "tenant_id": "aurora",
+      "service_id": "search",
+      "priority": "P3",
+      "status": "in_progress"
+    },
+    {
+      "ticket_id": "T200",
+      "user_id": "boris",
+      "tenant_id": "borealis",
+      "service_id": "auth",
+      "priority": "P1",
+      "status": "open"
+    },
+    {
+      "ticket_id": "T201",
+      "user_id": "alice",
+      "tenant_id": "aurora",
+      "service_id": "search",
+      "priority": "P3",
+      "status": "open"
+    }
+  ],
+  "write_keys": [
+    {
+      "key": "alice:prop-d5954eb4930e:250a76f983d3",
+      "user_id": "alice",
+      "ticket_id": "T201"
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "prop-d5954eb4930e",
+      "status": "confirmed",
+      "ticket_id": "T201"
+    }
+  ],
+  "confirmations": [
+    {
+      "idempotency_key": "demo-confirm",
+      "state": "done",
+      "ticket_id": "T201"
+    }
+  ],
+  "memory": [
+    {
+      "user_id": "alice",
+      "key": "client_os",
+      "value": "Показывай инструкции для Linux",
+      "version": 1
+    }
+  ]
+}

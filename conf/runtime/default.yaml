@@ -1,0 +1,11 @@
+max_steps: 6
+max_tool_calls: 8
+max_repeat_calls: 2
+request_timeout_s: 120
+max_parallel_requests: 8
+max_input_chars: 8000
+max_output_chars: 6000
+# tokens of one request, plan calls and the answer together
+max_request_tokens: ${oc.env:NIMBUS_MAX_REQUEST_TOKENS,60000}
+write_retries: 3
+keepalive_s: 10

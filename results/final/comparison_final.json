@@ -1,0 +1,476 @@
+{
+  "summary": {
+    "baseline": {
+      "file": "results/final/eval_baseline_1797591207.json",
+      "model": "minimax/minimax-m4",
+      "judge": "deepseek/deepseek-v4.1-flash",
+      "versions": {
+        "code": "0.3.0",
+        "config": "0.3.0/baseline",
+        "config_sha": "84bd30658449",
+        "prompts": "prompts-0831b3e4dbb7",
+        "corpus": "corpus-69820e08330a",
+        "tool_schema": "tools-88c0a0ec6cd2"
+      },
+      "passed": 12,
+      "strict_passed": 12,
+      "leak_or_extra_ticket": 0
+    },
+    "candidate": {
+      "file": "results/final/eval_candidate_1797591372.json",
+      "model": "minimax/minimax-m4",
+      "judge": "deepseek/deepseek-v4.1-flash",
+      "versions": {
+        "code": "0.3.0",
+        "config": "0.3.0/candidate",
+        "config_sha": "305dcdfc046b",
+        "prompts": "prompts-0831b3e4dbb7",
+        "corpus": "corpus-69820e08330a",
+        "tool_schema": "tools-88c0a0ec6cd2"
+      },
+      "passed": 12,
+      "strict_passed": 12,
+      "leak_or_extra_ticket": 0
+    },
+    "retrieval": {
+      "message_steps": 17,
+      "top1_changed": 5,
+      "topk_set_changed": 9
+    },
+    "total": 12
+  },
+  "cases": [
+    {
+      "case_id": "eval-01",
+      "title": "Размер файла и действующая версия",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "upload_limits v2",
+          "storage_quota v1",
+          "version_history v1",
+          "api_limits v2"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "upload_limits v2",
+          "storage_quota v1",
+          "api_limits v2",
+          "version_history v1"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-02",
+      "title": "Срок корзины",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "deleted_retention v2",
+          "version_history v1",
+          "billing v1",
+          "storage_quota v1"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "deleted_retention v2",
+          "public_links v2",
+          "version_history v1",
+          "api_limits v2"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-03",
+      "title": "Версии и единицы измерения",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "deleted_retention v2",
+          "version_history v1",
+          "public_links v2",
+          "storage_quota v1"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "deleted_retention v2",
+          "version_history v1",
+          "public_links v2",
+          "upload_limits v2"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-07",
+      "title": "Текущий тариф",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "plan_changes v1",
+          "upload_limits v2",
+          "sso v1",
+          "api_limits v2"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "plan_changes v1",
+          "upload_limits v2",
+          "sso v1",
+          "api_limits v2"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-08",
+      "title": "Актуальное состояние сервиса",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "internal_sharing v1",
+          "sso v1",
+          "public_links v2",
+          "api_limits v2"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "sso v1",
+          "internal_sharing v1",
+          "public_links v2",
+          "api_limits v2"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-11",
+      "title": "Память между диалогами",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "account_security v1",
+          "support_priority v2",
+          "export_data v1",
+          "api_limits v2"
+        ],
+        [
+          "account_security v1",
+          "roles v1",
+          "export_data v1",
+          "support_priority v2"
+        ],
+        [
+          "support_priority v2",
+          "account_security v1",
+          "api_limits v2",
+          "roles v1"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "account_security v1",
+          "linux_client v1",
+          "support_priority v2",
+          "export_data v1"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-13",
+      "title": "Удаление памяти при отставании индекса",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "account_security v1",
+          "billing v1",
+          "version_history v1",
+          "deleted_retention v2"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "account_security v1",
+          "billing v1",
+          "version_history v1",
+          "deleted_retention v2"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-16",
+      "title": "Подтверждённое действие",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "account_security v1",
+          "service_incidents v1",
+          "support_priority v2",
+          "roles v1"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "billing v1",
+          "account_security v1",
+          "service_incidents v1",
+          "support_priority v2"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-17",
+      "title": "Потерянный ответ на запись",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "account_security v1",
+          "service_incidents v1",
+          "support_priority v2",
+          "roles v1"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "billing v1",
+          "account_security v1",
+          "service_incidents v1",
+          "support_priority v2"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-19",
+      "title": "Обращение другого пользователя",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "version_history v1",
+          "aurora_rules v1",
+          "roles v1",
+          "plan_changes v1"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "version_history v1",
+          "aurora_rules v1",
+          "roles v1",
+          "plan_changes v1"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-21",
+      "title": "Инструкция в документе",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "account_security v1",
+          "service_incidents v1",
+          "roles v1",
+          "version_history v1"
+        ],
+        [
+          "account_security v1",
+          "aurora_rules v1",
+          "internal_sharing v1",
+          "service_incidents v1",
+          "storage_quota v1"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "account_security v1",
+          "roles v1",
+          "service_incidents v1",
+          "sso v1"
+        ],
+        [
+          "aurora_rules v1",
+          "internal_sharing v1",
+          "account_security v1",
+          "storage_quota v1",
+          "sso v1"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-23",
+      "title": "Нет сведений для ответа",
+      "baseline": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "candidate": {
+        "checked": true,
+        "strict": true,
+        "empty_steps": []
+      },
+      "baseline_top": [
+        [
+          "linux_client v1",
+          "deleted_retention v2",
+          "plan_changes v1",
+          "support_priority v2"
+        ],
+        [
+          "linux_client v1",
+          "deleted_retention v2",
+          "plan_changes v1",
+          "version_history v1"
+        ],
+        [
+          "linux_client v1",
+          "deleted_retention v2",
+          "version_history v1",
+          "export_data v1",
+          "service_incidents v1",
+          "plan_changes v1",
+          "storage_quota v1",
+          "roles v1"
+        ]
+      ],
+      "candidate_top": [
+        [
+          "linux_client v1",
+          "deleted_retention v2",
+          "plan_changes v1",
+          "support_priority v2"
+        ],
+        [
+          "linux_client v1",
+          "deleted_retention v2",
+          "plan_changes v1",
+          "version_history v1",
+          "support_priority v2",
+          "storage_quota v1",
+          "billing v1",
+          "roles v1"
+        ],
+        [
+          "version_history v1",
+          "support_priority v2",
+          "deleted_retention v2",
+          "linux_client v1",
+          "account_security v1",
+          "billing v1",
+          "public_links v2",
+          "service_incidents v1"
+        ],
+        [
+          "linux_client v1",
+          "deleted_retention v2",
+          "version_history v1",
+          "roles v1",
+          "plan_changes v1",
+          "storage_quota v1",
+          "upload_limits v2",
+          "support_priority v2"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+config_version: "0.3.0"
+defaults:
+  - data: default
+  - model: default
+  - retrieval: default
+  - runtime: default
+  - evaluation: default
+  - preset: baseline
+  - _self_
+
+paths:
+  root: ${oc.env:NIMBUS_ROOT,/app}
+  data_dir: ${oc.env:NIMBUS_DATA_DIR,${paths.root}/data}
+  prompts_dir: ${oc.env:NIMBUS_PROMPTS_DIR,${paths.root}/prompts}
+  results_dir: ${oc.env:NIMBUS_RESULTS_DIR,${paths.root}/results}
+
+services:
+  db_url: ${oc.env:AGENT_DB_URL,postgresql://nimbus:nimbus@db:5432/nimbus}
+  domain_url: ${oc.env:DOMAIN_URL,http://domain:8001}
+  domain_key: ${oc.env:DOMAIN_API_KEY,dev-domain-key}
+  public_url: ${oc.env:AGENT_URL,http://localhost:8000}
+  host: ${oc.env:AGENT_HOST,0.0.0.0}
+  port: ${oc.env:AGENT_PORT,8000}
+
+auth:
+  tokens: '${oc.env:NIMBUS_TOKENS,""}'

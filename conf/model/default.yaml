@@ -1,0 +1,20 @@
+llm:
+  base_url: ${oc.env:LLM_BASE_URL,https://openrouter.ai/api/v1}
+  api_key: '${oc.env:LLM_API_KEY,""}'
+  model: ${oc.env:LLM_MODEL,openai/gpt-4o-mini}
+  temperature: ${oc.env:LLM_TEMPERATURE,0.0}
+  max_output_tokens: ${oc.env:LLM_MAX_OUTPUT_TOKENS,1600}
+  timeout_s: ${oc.env:LLM_TIMEOUT_S,90}
+  max_retries: ${oc.env:LLM_MAX_RETRIES,2}
+  final_reasoning_effort: '${oc.env:LLM_FINAL_REASONING_EFFORT,low}'
+  retry_after_max_s: ${oc.env:LLM_RETRY_AFTER_MAX_S,30}
+  price_in_per_mtok: ${oc.env:LLM_PRICE_IN,0}
+  price_out_per_mtok: ${oc.env:LLM_PRICE_OUT,0}
+
+embedding:
+  base_url: ${oc.env:EMB_BASE_URL,${model.llm.base_url}}
+  api_key: ${oc.env:EMB_API_KEY,${model.llm.api_key}}
+  model: ${oc.env:EMB_MODEL,baai/bge-m3}
+  dim: ${oc.env:EMB_DIM,1024}
+  timeout_s: ${oc.env:EMB_TIMEOUT_S,60}
+  max_retries: ${oc.env:EMB_MAX_RETRIES,2}

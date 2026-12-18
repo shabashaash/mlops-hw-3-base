@@ -1,0 +1,15 @@
+chunk_chars: 700
+chunk_overlap: 120
+top_k: 4
+candidates: 12
+min_score: 0.0
+memory_top_k: 4
+memory_min_score: 0.2
+history_messages: 8
+max_context_chars: 24000
+
+rerank:
+  # baseline keeps vector order, candidate reorders the same candidates
+  enabled: false
+  lexical_weight: 0.0
+  candidate_pool: 8
